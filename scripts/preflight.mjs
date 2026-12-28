@@ -118,7 +118,10 @@ function main(argv) {
   const failed = results.filter((r) => r.status === "FAIL").length;
   if (argv.includes("--record") && !failed) {
     const record = { node: info.node, npm: info.npm, git: info.git, promptfoo: info.installed, platform: `${process.platform}-${process.arch}` };
-    writeFileSync(join(projectRoot, "versions.lock.json"), JSON.stringify(record, null, 2) + "\n");
+    const lockPath = join(projectRoot, "versions.lock.json");
+    // Keep entries other lectures added (for example the Ollama record from Lecture 1.3).
+    const previous = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, "utf8")) : {};
+    writeFileSync(lockPath, JSON.stringify({ ...previous, ...record }, null, 2) + "\n");
     console.log("Wrote versions.lock.json");
   }
   console.log(failed ? `Preflight FAILED (${failed})` : "Preflight OK");

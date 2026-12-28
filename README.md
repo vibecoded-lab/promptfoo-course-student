@@ -16,7 +16,7 @@ This repository grows lecture by lecture. Each lecture has Git tags for its star
 
 ## Prerequisites
 
-- Comfort with a terminal and basic JavaScript/YAML.
+- Comfort with a terminal and basic JavaScript/YAML. From Lecture 1.3 the lessons use **Bash**; on Windows use **Git Bash** in the VS Code terminal (see [docs/lecture-1.3.md](docs/lecture-1.3.md#terminal-git-bash)). Lectures 1.1 and 1.2 were recorded with PowerShell and are unchanged.
 - No paid account is required. The core course runs on local models and offline fixtures.
 
 ## Supported platforms and versions
@@ -78,6 +78,7 @@ The `lecture-1.1-*` tags keep the original root layout; the demo moved to `demos
 |---|---|---|---|---|
 | 1.1 Why traditional testing is not enough for LLM applications | `lecture-1.1-start` | `lecture-1.1-end` | `lecture-1.1-detected`, `lecture-1.1-solution` | [docs/lecture-1.1.md](docs/lecture-1.1.md) |
 | 1.2 A reproducible Promptfoo project | `lecture-1.2-start` | `lecture-1.2-end` | `lecture-1.2-solution` | [docs/lecture-1.2.md](docs/lecture-1.2.md) |
+| 1.3 Run Ollama and your first evaluation | `lecture-1.3-start` | `lecture-1.3-end` | `lecture-1.3-solution` | [docs/lecture-1.3.md](docs/lecture-1.3.md) |
 
 Module-completion tags (`module-1-complete`, ...) are added when each module is finished.
 
@@ -86,6 +87,8 @@ Module-completion tags (`module-1-complete`, ...) are added when each module is 
 ```bash
 npm test                                  # Lecture 1.2 unit tests
 npm run preflight                         # Lecture 1.2 environment check
+npm run check:ollama                      # Lecture 1.3: Ollama + model installed? (needs Ollama running)
+npx --no-install promptfoo eval -c configs/smoke-local.yaml --no-share --no-cache --max-concurrency 1   # Lecture 1.3 (local model)
 cd demos/lecture-1.1 && npm ci && npm run eval:intro   # Lecture 1.1 demonstration
 ```
 
