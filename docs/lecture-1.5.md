@@ -66,7 +66,16 @@ The full TechMart policy also covers the unopened or unused condition and proof 
 
 ## Report viewer
 
-`npx --no-install promptfoo view` opens the local report viewer if your pinned CLI supports it. It is optional; the summary script above is enough.
+`npx --no-install promptfoo view -n` starts the local results server (`-n` stops it opening a browser by itself) and prints the address, normally `http://localhost:15500`. Open the page for the evaluation you just ran. The data stays on your machine. Stop the server with Ctrl+C, or `kill %1` if you started it with `&`.
+
+How to read the page:
+
+- **Matrix.** One row per test case, one column per prompt/provider output. The variables are on the left.
+- **Header of each column.** Pass rate, number of requests and assertions, and, where the provider reports them, tokens, average latency and tokens per second. The fixture provider reports no tokens.
+- **Cells.** The generated response, a PASS or FAIL badge with its score, and the failing assertion in red (for example `Expected output to contain "30 days"`).
+- **Investigating a failure.** Use the **Failures** filter, read the red assertion, compare it with the response, then decide whether the model, the input or the check is wrong.
+
+The terminal summary script remains the quick path; the viewer is the visual one.
 
 ## Local policy-aware case (needs Ollama)
 

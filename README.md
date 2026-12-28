@@ -41,6 +41,16 @@ npx --no-install promptfoo --version   # 0.128.0
 
 Use `npm ci` (not `npm install`) so you get exactly the locked versions. Keep the repository in any directory you like; nothing depends on a fixed path. The checkpoint `lecture-1.2-start` has no `package.json`: Lecture 1.2 creates it. The Lecture 1.1 demonstration has its own `package.json` in `demos/lecture-1.1/`.
 
+## Module 1 resources
+
+| Resource | Path |
+|---|---|
+| Zero-cost lab setup (Node, Promptfoo, Ollama, first runs) | [docs/SETUP.md](docs/SETUP.md) |
+| Optional OpenRouter route and DeepSeek notes | [docs/OPTIONAL_PROVIDERS.md](docs/OPTIONAL_PROVIDERS.md) |
+| Troubleshooting guide | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
+| Module 1 practical lab and answer outline | [docs/module-1/lab.md](docs/module-1/lab.md), [docs/module-1/lab-solution.md](docs/module-1/lab-solution.md) |
+| Module 1 quiz with answer explanations | [docs/module-1/quiz.md](docs/module-1/quiz.md) |
+
 ## Models (introduced in later lectures)
 
 - **Primary, local:** [Ollama](https://ollama.com/) with `nemotron-3-nano:4b` (`ollama pull nemotron-3-nano:4b`). Set up in Module 1.
@@ -103,6 +113,8 @@ Promptfoo exit codes: `0` all tests passed, `100` the run completed but at least
 Each practical lecture has `exercises/<lecture>/README.md`, a starter file and a validation command (for 1.1: `npm run check:exercise-1.1` inside `demos/lecture-1.1`). Try it before opening the solution tag. The starting state of an exercise may fail on purpose; the exercise README says so.
 
 ## Troubleshooting
+
+The full guide is [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md). Quick fixes:
 
 | Problem | Fix |
 |---|---|

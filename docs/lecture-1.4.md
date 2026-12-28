@@ -1,6 +1,6 @@
 # Lecture 1.4: Connect OpenRouter without exposing a key
 
-**Format:** hands-on and optional. The video checks the supplied hidden-entry helper offline, shows that it refuses a disallowed configuration and a non-interactive run, and keeps the local route as the continuing path. **No key is entered on screen.**
+**Format:** hands-on and optional. The video checks the supplied hidden-entry helper offline, shows that it refuses a disallowed configuration and a non-interactive run, and keeps the local route as the continuing path. **The key is never typed or shown on screen.** In the final video the authenticated run uses a key already stored in a private environment variable.
 
 ## Learning objective
 
@@ -62,7 +62,7 @@ Only if you have an OpenRouter account. Run this yourself, in your own terminal,
 py -3 _course_tools/with_openrouter_key.py --config configs/smoke-cloud.yaml
 ```
 
-The helper prompts for the key with hidden input. Never put the key in a YAML file, a command argument, a `.env` file you commit, or a chat. The helper writes `reports/smoke-cloud-<timestamp>.json` and a sanitized `.run.json` record. Read both: the requested route is `openrouter/free`, but the router picks a free model, so look for the returned model identity in the report if it is exposed.
+The helper uses OPENROUTER_API_KEY if it is set; otherwise it prompts for the key with hidden input. Never put the key in a YAML file, a command argument, a `.env` file you commit, or a chat. The helper writes `reports/smoke-cloud-<timestamp>.json` and a sanitized `.run.json` record. Read both: the requested route is `openrouter/free`, but the router picks a free model, so look for the returned model identity in the report if it is exposed.
 
 The route is documented by OpenRouter as a free router that selects a free model at random from those available (see <https://openrouter.ai/docs/guides/routing/routers/free-router>). Free usage has rate limits. This course never switches to a paid model.
 
