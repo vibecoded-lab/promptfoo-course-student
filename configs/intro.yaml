@@ -17,3 +17,5 @@ tests:
     assert:
       - type: contains
         value: return
+      - type: contains
+        value: 30 days
