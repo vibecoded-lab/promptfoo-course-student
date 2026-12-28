@@ -1,0 +1,18 @@
+# Dependencies and tool caches
+node_modules/
+.promptfoo/
+.venv/
+__pycache__/
+
+# Private configuration: never commit real keys
+.env
+.env.*
+!.env.example
+
+# Generated output (regenerate with the documented commands)
+reports/
+*.log
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db
