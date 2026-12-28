@@ -11,13 +11,14 @@ if (!config) {
   process.exit(2);
 }
 
+const promptfooBin = join(process.cwd(), 'node_modules', 'promptfoo', 'dist', 'src', 'entrypoint.js');
 const dir = mkdtempSync(join(tmpdir(), 'promptfoo-exercise-'));
 const out = join(dir, 'result.json');
 try {
   const run = spawnSync(
-    'npx',
-    ['--no-install', 'promptfoo', 'eval', '-c', config, '--no-cache', '--no-share', '--max-concurrency', '1', '-o', out],
-    { stdio: 'ignore', shell: true },
+    process.execPath,
+    [promptfooBin, 'eval', '-c', config, '--no-cache', '--no-share', '--max-concurrency', '1', '-o', out],
+    { stdio: 'ignore' },
   );
   let results;
   try {

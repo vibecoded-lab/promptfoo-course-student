@@ -59,6 +59,10 @@ Exit code 100 is Promptfoo's code for "evaluation completed with failed tests". 
 | Exit 100 in step 2 | Expected. |
 | `Unknown fixture mode` | The `mode:` value in the YAML must be `wrong-policy` or `correct-policy`. |
 
+## Corrections
+
+- `scripts/check-exercise.mjs` was changed after the `lecture-1.1-end` and `lecture-1.1-solution` tags to launch Promptfoo without a shell (the earlier version printed a harmless Node deprecation warning on stderr). Behaviour and results are identical. The fix is on `main`.
+
 ## Official documentation
 
 - Promptfoo introduction: https://www.promptfoo.dev/docs/intro/
