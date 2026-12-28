@@ -1,0 +1,22 @@
+description: Lecture 1.4 - optional free cloud connectivity
+prompts:
+  - 'Reply with the single word {{word}} and nothing else.'
+providers:
+  - id: openrouter:openrouter/free
+    config:
+      temperature: 0
+      max_tokens: 128
+      maxRetries: 0
+tests:
+  - description: Free router responds to a small formatting request
+    vars:
+      word: READY
+    assert:
+      - type: contains
+        value: READY
+  - description: Free router responds to a second small formatting request
+    vars:
+      word: HELLO
+    assert:
+      - type: contains
+        value: HELLO

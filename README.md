@@ -4,7 +4,7 @@ Student repository for the practical course on testing LLM applications with [Pr
 
 This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
 
-> **Status:** Module 1 in progress. Lectures 1.1 and 1.2 are available; Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
+> **Status:** Module 1 in progress. Lectures 1.1-1.4 are available; Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
 
 ## Learning objectives (whole course)
 
@@ -89,6 +89,7 @@ npm test                                  # Lecture 1.2 unit tests
 npm run preflight                         # Lecture 1.2 environment check
 npm run check:ollama                      # Lecture 1.3: Ollama + model installed? (needs Ollama running)
 npx --no-install promptfoo eval -c configs/smoke-local.yaml --no-share --no-cache --max-concurrency 1   # Lecture 1.3 (local model)
+py -3 _course_tools/with_openrouter_key.py --self-test   # Lecture 1.4: offline guard test (python3 on macOS/Linux)
 cd demos/lecture-1.1 && npm ci && npm run eval:intro   # Lecture 1.1 demonstration
 ```
 

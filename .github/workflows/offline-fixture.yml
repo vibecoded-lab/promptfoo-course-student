@@ -23,6 +23,22 @@ jobs:
       - run: npm test
       - run: npm run preflight
 
+  lecture-1-4-offline-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Helper self-test and config checks (no key, no network)
+        run: |
+          python3 _course_tools/with_openrouter_key.py --self-test
+          python3 _course_tools/with_openrouter_key.py --check-config
+          sed 's#openrouter/free#paid/example#' configs/smoke-cloud.yaml > configs/smoke-cloud-paid.ci.yaml
+          set +e
+          python3 _course_tools/with_openrouter_key.py --config configs/smoke-cloud-paid.ci.yaml --check-config
+          code=$?
+          rm -f configs/smoke-cloud-paid.ci.yaml
+          test "$code" -eq 2
+
   lecture-1-1-fixture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
