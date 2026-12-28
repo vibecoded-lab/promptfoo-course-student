@@ -13,12 +13,16 @@ jobs:
   lecture-1-1-fixture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: demos/lecture-1.1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: demos/lecture-1.1/package-lock.json
       - run: npm ci
       - name: Correct-policy fixture must pass the strengthened checks (exit 0)
         run: npx --no-install promptfoo eval -c configs/intro.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-correct.json
@@ -35,4 +39,4 @@ jobs:
         if: always()
         with:
           name: lecture-1-1-reports
-          path: reports/ci-*.json
+          path: demos/lecture-1.1/reports/ci-*.json

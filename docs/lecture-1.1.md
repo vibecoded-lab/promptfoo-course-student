@@ -19,7 +19,9 @@ See why a check that merely finds a keyword can pass a wrong answer, and how a s
 | `package.json`, `package-lock.json` | Exact Promptfoo 0.128.0 |
 | `exercises/1.1/` | Student exercise (added at the end checkpoint) |
 
-## Commands (run from the repository root)
+> **Layout note (added in the Lecture 1.2 starting commit):** the tags `lecture-1.1-*` keep the original layout, with these files at the repository root. On `main` and from lecture-1.2-start onward the same demonstration lives in `demos/lecture-1.1/`; run the commands below from that folder.
+
+## Commands (run from the repository root of a 1.1 tag, or from `demos/lecture-1.1/` on main)
 
 ```bash
 npm ci

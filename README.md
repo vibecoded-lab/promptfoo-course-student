@@ -4,7 +4,7 @@ Student repository for the practical course on testing LLM applications with [Pr
 
 This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
 
-> **Status:** Module 1 in progress. Lecture 1.1 is available. Later lectures are added as they are published. License: to be selected by the course author before public distribution.
+> **Status:** Module 1 in progress. Lecture 1.1 is available; Lecture 1.2 begins from the `lecture-1.2-start` checkpoint, where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
 
 ## Learning objectives (whole course)
 
@@ -31,9 +31,13 @@ This repository grows lecture by lecture. Each lecture has Git tags for its star
 
 ## Install
 
+The project itself starts in Lecture 1.2, where you create `package.json`, install Promptfoo and add a preflight check. At the `lecture-1.2-start` checkpoint the repository root deliberately has no project files.
+
+To run the Lecture 1.1 demonstration now:
+
 ```bash
 git clone <repository-url> promptfoo-course-student
-cd promptfoo-course-student
+cd promptfoo-course-student/demos/lecture-1.1
 npm ci
 npx --no-install promptfoo --version   # 0.128.0
 ```
@@ -52,11 +56,8 @@ Use `npm ci` (not `npm install`) so you get exactly the locked versions. Keep th
 
 | Path | Purpose |
 |---|---|
-| `configs/` | Promptfoo configurations |
-| `src/` | Application and fixture code |
-| `exercises/<lecture>/` | Starter files and instructions for each exercise |
-| `solutions/<lecture>/` | Solution files, added at the lecture's `-solution` checkpoint |
-| `scripts/` | Helper scripts |
+| `demos/lecture-1.1/` | The complete Lecture 1.1 instructor demonstration (own `package.json`). Not the starting point for your project |
+| `configs/`, `src/`, `scripts/`, `exercises/<lecture>/`, `solutions/<lecture>/` | Your project and each lecture's exercise/solution; created from Lecture 1.2 onward |
 | `docs/` | One page per lecture: objective, files, commands, expected results, common errors |
 | `.github/workflows/` | Secret-free, offline CI |
 | `reports/` | Generated evaluation output (ignored by Git) |
@@ -72,7 +73,7 @@ git switch -c my-work            # keep your own changes on a branch
 git switch main                  # return to the latest state
 ```
 
-Tags are never moved once published. If a correction is needed, a new commit and a new versioned tag (for example `lecture-1.1-end-r1`) is added and explained in the lecture page.
+The `lecture-1.1-*` tags keep the original root layout; the demo moved to `demos/lecture-1.1/` in the commit that precedes `lecture-1.2-start`. Tags are never moved once published. If a correction is needed, a new commit and a new versioned tag (for example `lecture-1.1-end-r1`) is added and explained in the lecture page.
 
 | Lecture | Start tag | End tag | Other tags | Page |
 |---|---|---|---|---|
@@ -83,20 +84,20 @@ Module-completion tags (`module-1-complete`, ...) are added when each module is 
 ## Run evaluations
 
 ```bash
-npm run eval:intro        # Lecture 1.1 configuration
+cd demos/lecture-1.1 && npm ci && npm run eval:intro   # Lecture 1.1 configuration
 ```
 
 Promptfoo exit codes: `0` all tests passed, `100` the run completed but at least one test failed, anything else is an error. A failed test in a lesson marked as *intentional* is the lesson; a stack trace or `errors > 0` is not.
 
 ## Exercises and solutions
 
-Each practical lecture has `exercises/<lecture>/README.md`, a starter file and a validation command (for 1.1: `npm run check:exercise-1.1`). Try it before opening the solution tag. The starting state of an exercise may fail on purpose; the exercise README says so.
+Each practical lecture has `exercises/<lecture>/README.md`, a starter file and a validation command (for 1.1: `npm run check:exercise-1.1` inside `demos/lecture-1.1`). Try it before opening the solution tag. The starting state of an exercise may fail on purpose; the exercise README says so.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `promptfoo: not found` | Run `npm ci` in the repository root; use `npx --no-install promptfoo`. |
+| `promptfoo: not found` | Run `npm ci` in the folder that contains `package.json`; use `npx --no-install promptfoo`. |
 | Unsupported Node warning | Install Node.js 24 LTS. |
 | Exit code 100 | Tests failed. Read the failing assertion; in 1.1 step 2 it is intentional. |
 | Output looks different from the video | Check that you are on the lecture's start tag and that `npm ci` completed. |
