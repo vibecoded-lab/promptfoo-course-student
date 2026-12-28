@@ -10,6 +10,19 @@ permissions:
   contents: read
 
 jobs:
+  lecture-1-2-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run preflight
+
   lecture-1-1-fixture:
     runs-on: ubuntu-latest
     timeout-minutes: 10

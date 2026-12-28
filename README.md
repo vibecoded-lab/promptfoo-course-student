@@ -4,7 +4,7 @@ Student repository for the practical course on testing LLM applications with [Pr
 
 This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
 
-> **Status:** Module 1 in progress. Lecture 1.1 is available; Lecture 1.2 begins from the `lecture-1.2-start` checkpoint, where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
+> **Status:** Module 1 in progress. Lectures 1.1 and 1.2 are available; Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
 
 ## Learning objectives (whole course)
 
@@ -31,25 +31,22 @@ This repository grows lecture by lecture. Each lecture has Git tags for its star
 
 ## Install
 
-The project itself starts in Lecture 1.2, where you create `package.json`, install Promptfoo and add a preflight check. At the `lecture-1.2-start` checkpoint the repository root deliberately has no project files.
-
-To run the Lecture 1.1 demonstration now:
-
 ```bash
 git clone <repository-url> promptfoo-course-student
-cd promptfoo-course-student/demos/lecture-1.1
+cd promptfoo-course-student
 npm ci
+npm run preflight
 npx --no-install promptfoo --version   # 0.128.0
 ```
 
-Use `npm ci` (not `npm install`) so you get exactly the locked versions. Keep the repository in any directory you like; nothing depends on a fixed path.
+Use `npm ci` (not `npm install`) so you get exactly the locked versions. Keep the repository in any directory you like; nothing depends on a fixed path. The checkpoint `lecture-1.2-start` has no `package.json`: Lecture 1.2 creates it. The Lecture 1.1 demonstration has its own `package.json` in `demos/lecture-1.1/`.
 
 ## Models (introduced in later lectures)
 
 - **Primary, local:** [Ollama](https://ollama.com/) with `nemotron-3-nano:4b` (`ollama pull nemotron-3-nano:4b`). Set up in Module 1.
 - **Optional, free cloud:** verified free [OpenRouter](https://openrouter.ai/docs) models. Needs your own key, set as the environment variable `OPENROUTER_API_KEY`.
 - **Optional, instructor-authorized:** DeepSeek via its official API. The exact model identifier is verified before the lecture that uses it. Key in `DEEPSEEK_API_KEY`.
-- Cloud keys are never required. Never put a key in YAML, command lines, reports or Git. `.env` is ignored by Git; `.env.example` (added in Lecture 1.2) lists variable names only.
+- Cloud keys are never required. Never put a key in YAML, command lines, reports or Git. `.env` is ignored by Git; `.env.example` lists variable names only.
 - Graders are always configured explicitly, so a missing key never silently falls back to a paid model.
 
 ## Repository navigation
@@ -58,6 +55,8 @@ Use `npm ci` (not `npm install`) so you get exactly the locked versions. Keep th
 |---|---|
 | `demos/lecture-1.1/` | The complete Lecture 1.1 instructor demonstration (own `package.json`). Not the starting point for your project |
 | `configs/`, `src/`, `scripts/`, `exercises/<lecture>/`, `solutions/<lecture>/` | Your project and each lecture's exercise/solution; created from Lecture 1.2 onward |
+| `tests/` | Unit tests (`npm test`) |
+| `versions.lock.json` | Versions that actually ran on the author's machine (written by `npm run preflight -- --record`) |
 | `docs/` | One page per lecture: objective, files, commands, expected results, common errors |
 | `.github/workflows/` | Secret-free, offline CI |
 | `reports/` | Generated evaluation output (ignored by Git) |
@@ -78,13 +77,16 @@ The `lecture-1.1-*` tags keep the original root layout; the demo moved to `demos
 | Lecture | Start tag | End tag | Other tags | Page |
 |---|---|---|---|---|
 | 1.1 Why traditional testing is not enough for LLM applications | `lecture-1.1-start` | `lecture-1.1-end` | `lecture-1.1-detected`, `lecture-1.1-solution` | [docs/lecture-1.1.md](docs/lecture-1.1.md) |
+| 1.2 A reproducible Promptfoo project | `lecture-1.2-start` | `lecture-1.2-end` | `lecture-1.2-solution` | [docs/lecture-1.2.md](docs/lecture-1.2.md) |
 
 Module-completion tags (`module-1-complete`, ...) are added when each module is finished.
 
 ## Run evaluations
 
 ```bash
-cd demos/lecture-1.1 && npm ci && npm run eval:intro   # Lecture 1.1 configuration
+npm test                                  # Lecture 1.2 unit tests
+npm run preflight                         # Lecture 1.2 environment check
+cd demos/lecture-1.1 && npm ci && npm run eval:intro   # Lecture 1.1 demonstration
 ```
 
 Promptfoo exit codes: `0` all tests passed, `100` the run completed but at least one test failed, anything else is an error. A failed test in a lesson marked as *intentional* is the lesson; a stack trace or `errors > 0` is not.
