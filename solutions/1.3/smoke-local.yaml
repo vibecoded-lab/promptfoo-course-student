@@ -1,0 +1,31 @@
+description: Lecture 1.3 solution - third case DONE with a stricter, still limited check
+prompts:
+  - 'Reply with the single word {{word}} and nothing else.'
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    config:
+      temperature: 0
+      num_predict: 64
+      maxRetries: 0
+tests:
+  - description: Local model responds to a small formatting request
+    vars:
+      word: READY
+    assert:
+      - type: contains
+        value: READY
+  - description: Local model responds to a second small formatting request
+    vars:
+      word: HELLO
+    assert:
+      - type: contains
+        value: HELLO
+  - description: Third case - the final line of the answer is exactly DONE
+    vars:
+      word: DONE
+    assert:
+      # Establishes: the output ends with a line that is exactly DONE (JavaScript regex: no inline flags).
+      # Does not establish: that no other text precedes it (this model prints its reasoning first),
+      # that the answer is correct policy content, or that other prompts behave the same way.
+      - type: regex
+        value: '(^|\n)DONE\s*$'
