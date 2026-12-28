@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "scripts": {
+    "eval:intro": "promptfoo eval -c configs/intro.yaml --no-cache --no-share --max-concurrency 1",
+    "check:exercise-1.1": "node scripts/check-exercise.mjs exercises/1.1/exercise.yaml"
+  },
   "description": "TechMart Support QA - Promptfoo course project",
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26"

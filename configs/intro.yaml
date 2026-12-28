@@ -3,9 +3,9 @@ prompts:
   - '{{question}}'
 providers:
   - id: file://../src/fixture-provider.mjs
-    label: fixture-wrong-policy
+    label: fixture-correct-policy
     config:
-      mode: wrong-policy
+      mode: correct-policy
 tests:
   - description: Wrong return window can contain the required token
     metadata:

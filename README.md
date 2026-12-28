@@ -1,5 +1,112 @@
 # TechMart Support QA: Promptfoo course project
 
-Student repository for the practical Promptfoo course on testing LLM applications, using the fictional TechMart support assistant. This checkpoint is the starting state of the Lecture 1.1 instructor demonstration: a deliberately weak check on a deliberately wrong fixture answer.
+Student repository for the practical course on testing LLM applications with [Promptfoo](https://www.promptfoo.dev/). You build an evaluation suite, step by step, for the **fictional** TechMart customer-support assistant. All data is synthetic.
 
-The full README (installation, checkpoints, lecture-to-tag map) is added at the end of Lecture 1.1: `git checkout lecture-1.1-end`.
+This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
+
+> **Status:** Module 1 in progress. Lecture 1.1 is available. Later lectures are added as they are published. License: to be selected by the course author before public distribution.
+
+## Learning objectives (whole course)
+
+- Explain why exact-match tests are not enough for LLM output, and design layered checks.
+- Write and strengthen Promptfoo configurations, with deterministic assertions first.
+- Run evaluations against local models and offline fixtures; use cloud models only as explicit, optional extras.
+- Interpret failures, errors and pass rates honestly; never average away a critical failure.
+- Run the checks in CI without exposing credentials.
+
+## Prerequisites
+
+- Comfort with a terminal and basic JavaScript/YAML.
+- No paid account is required. The core course runs on local models and offline fixtures.
+
+## Supported platforms and versions
+
+| Item | Version |
+|---|---|
+| Operating systems | Windows 11, macOS, Linux (course author records on Windows) |
+| Node.js | **24 LTS** (tested with 24.24.0). Promptfoo 0.128.0 also supports 22.22.2+ and 26+. |
+| npm | 11.x (tested with 11.21.3) |
+| Promptfoo | **0.128.0**, installed project-locally and pinned by `package-lock.json` |
+| Git | any recent version |
+
+## Install
+
+```bash
+git clone <repository-url> promptfoo-course-student
+cd promptfoo-course-student
+npm ci
+npx --no-install promptfoo --version   # 0.128.0
+```
+
+Use `npm ci` (not `npm install`) so you get exactly the locked versions. Keep the repository in any directory you like; nothing depends on a fixed path.
+
+## Models (introduced in later lectures)
+
+- **Primary, local:** [Ollama](https://ollama.com/) with `nemotron-3-nano:4b` (`ollama pull nemotron-3-nano:4b`). Set up in Module 1.
+- **Optional, free cloud:** verified free [OpenRouter](https://openrouter.ai/docs) models. Needs your own key, set as the environment variable `OPENROUTER_API_KEY`.
+- **Optional, instructor-authorized:** DeepSeek via its official API. The exact model identifier is verified before the lecture that uses it. Key in `DEEPSEEK_API_KEY`.
+- Cloud keys are never required. Never put a key in YAML, command lines, reports or Git. `.env` is ignored by Git; `.env.example` (added in Lecture 1.2) lists variable names only.
+- Graders are always configured explicitly, so a missing key never silently falls back to a paid model.
+
+## Repository navigation
+
+| Path | Purpose |
+|---|---|
+| `configs/` | Promptfoo configurations |
+| `src/` | Application and fixture code |
+| `exercises/<lecture>/` | Starter files and instructions for each exercise |
+| `solutions/<lecture>/` | Solution files, added at the lecture's `-solution` checkpoint |
+| `scripts/` | Helper scripts |
+| `docs/` | One page per lecture: objective, files, commands, expected results, common errors |
+| `.github/workflows/` | Secret-free, offline CI |
+| `reports/` | Generated evaluation output (ignored by Git) |
+
+Folders such as `prompts/`, `datasets/`, `assertions/` and `redteam/` appear when the lecture that needs them is published.
+
+## Git checkpoints
+
+```bash
+git tag -l                       # list checkpoints
+git checkout lecture-1.1-start   # detached HEAD: fine for reading and experiments
+git switch -c my-work            # keep your own changes on a branch
+git switch main                  # return to the latest state
+```
+
+Tags are never moved once published. If a correction is needed, a new commit and a new versioned tag (for example `lecture-1.1-end-r1`) is added and explained in the lecture page.
+
+| Lecture | Start tag | End tag | Other tags | Page |
+|---|---|---|---|---|
+| 1.1 Why traditional testing is not enough for LLM applications | `lecture-1.1-start` | `lecture-1.1-end` | `lecture-1.1-detected`, `lecture-1.1-solution` | [docs/lecture-1.1.md](docs/lecture-1.1.md) |
+
+Module-completion tags (`module-1-complete`, ...) are added when each module is finished.
+
+## Run evaluations
+
+```bash
+npm run eval:intro        # Lecture 1.1 configuration
+```
+
+Promptfoo exit codes: `0` all tests passed, `100` the run completed but at least one test failed, anything else is an error. A failed test in a lesson marked as *intentional* is the lesson; a stack trace or `errors > 0` is not.
+
+## Exercises and solutions
+
+Each practical lecture has `exercises/<lecture>/README.md`, a starter file and a validation command (for 1.1: `npm run check:exercise-1.1`). Try it before opening the solution tag. The starting state of an exercise may fail on purpose; the exercise README says so.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `promptfoo: not found` | Run `npm ci` in the repository root; use `npx --no-install promptfoo`. |
+| Unsupported Node warning | Install Node.js 24 LTS. |
+| Exit code 100 | Tests failed. Read the failing assertion; in 1.1 step 2 it is intentional. |
+| Output looks different from the video | Check that you are on the lecture's start tag and that `npm ci` completed. |
+
+## Official documentation
+
+- Promptfoo: https://www.promptfoo.dev/docs/intro/
+- Configuration guide: https://www.promptfoo.dev/docs/configuration/guide/
+- Assertions: https://www.promptfoo.dev/docs/configuration/expected-outputs/
+- Node.js: https://nodejs.org/
+- Ollama: https://ollama.com/
+- OpenRouter: https://openrouter.ai/docs
+- DeepSeek API: https://api-docs.deepseek.com/

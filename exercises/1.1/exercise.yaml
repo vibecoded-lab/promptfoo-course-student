@@ -1,0 +1,23 @@
+description: "Exercise 1.1 starter: the check below is intentionally too weak"
+prompts:
+  - '{{question}}'
+providers:
+  - id: file://../../src/fixture-provider.mjs
+    label: fixture-wrong-policy
+    config:
+      mode: wrong-policy
+  - id: file://../../src/fixture-provider.mjs
+    label: fixture-correct-policy
+    config:
+      mode: correct-policy
+tests:
+  - description: Return window must match the TechMart policy
+    metadata:
+      case_id: EX-1.1-01
+      critical: true
+    vars:
+      question: What is the return window?
+    assert:
+      # TODO: this check passes for both answers. Replace or extend it (see README.md).
+      - type: contains
+        value: return

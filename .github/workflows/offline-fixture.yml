@@ -1,0 +1,38 @@
+name: offline-fixture
+
+# Offline-only job: no Ollama, OpenRouter or DeepSeek access and no secrets.
+# Node 24 LTS is the course baseline. Optional provider jobs belong in separate, opt-in workflows.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lecture-1-1-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Correct-policy fixture must pass the strengthened checks (exit 0)
+        run: npx --no-install promptfoo eval -c configs/intro.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-correct.json
+      - name: Wrong-policy fixture must be detected by the same checks (exit 100)
+        run: |
+          sed 's/mode: correct-policy/mode: wrong-policy/; s/fixture-correct-policy/fixture-wrong-policy/' configs/intro.yaml > configs/intro.wrong.ci.yaml
+          set +e
+          npx --no-install promptfoo eval -c configs/intro.wrong.ci.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-detected.json
+          code=$?
+          echo "exit code: $code"
+          rm -f configs/intro.wrong.ci.yaml
+          test "$code" -eq 100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lecture-1-1-reports
+          path: reports/ci-*.json
