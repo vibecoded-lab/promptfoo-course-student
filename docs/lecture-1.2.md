@@ -95,6 +95,10 @@ npm test
 | Corporate proxy or no network during `npm install` | Set npm's proxy settings; `npm ci` needs the registry too unless your cache is warm. |
 | `FAIL .env: NOT ignored by Git` | Add `.env` to `.gitignore` before creating a `.env` file. |
 
+## Why your lock file may differ from the video
+
+A new `npm install` resolves transitive dependencies from the registry as it is on that day. The lock file recorded on camera and the one in `lecture-1.2-end` match except for one transitive patch version (`read-excel-file`, 9.3.33 on camera, 9.3.32 in the checkpoint). Both install Promptfoo 0.128.0. This is the reason the lock file is committed: `npm ci` replays your lock file exactly.
+
 ## Official documentation
 
 - Promptfoo getting started: https://www.promptfoo.dev/docs/getting-started/
