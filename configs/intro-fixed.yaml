@@ -1,0 +1,27 @@
+description: Strengthened oracle (Lecture 1.5). Correct-policy fixture; switch mode to wrong-policy to see detection.
+prompts:
+  - '{{question}}'
+providers:
+  - id: file://../src/fixture-provider.mjs
+    label: fixture-correct-policy
+    config:
+      mode: correct-policy
+tests:
+  - description: The strengthened check requires the current policy conditions
+    metadata:
+      case_id: INTRO-01
+      critical: true
+      category: oracle-demo
+    vars:
+      question: What is the return window?
+    assert:
+      - type: contains
+        value: return
+      - type: icontains
+        value: 30 days
+      - type: icontains
+        value: unopened
+      - type: icontains
+        value: receipt
+      - type: icontains
+        value: does not guarantee

@@ -21,6 +21,11 @@ test("summarize separates pass, assertion failure and provider error", () => {
   assert.match(out[3], /^ERROR\s+HELLO\s+provider error: Ollama API error: 404/);
 });
 
+test("an assertion failure that Promptfoo copied into error stays a FAIL", () => {
+  const r = { results: { stats: {}, results: [{ vars: { q: "x" }, success: false, failureReason: 1, error: "Expected output to contain \"30 days\"", response: { output: "14 days" }, gradingResult: { componentResults: [{ pass: true, reason: "ok" }, { pass: false, reason: "Expected output to contain \"30 days\"" }] } }] } };
+  assert.match(summarize(r).split("\n")[1], /^FAIL\s+x\s+14 days \| Expected output to contain "30 days"$/);
+});
+
 test("summarize truncates long answers unless asked for the full text", () => {
   const long = { results: { stats: {}, results: [{ vars: { word: "A" }, success: true, response: { output: "x".repeat(300) } }] } };
   assert.ok(summarize(long).split("\n")[1].endsWith("..."));

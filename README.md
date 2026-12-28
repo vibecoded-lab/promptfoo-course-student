@@ -4,7 +4,7 @@ Student repository for the practical course on testing LLM applications with [Pr
 
 This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
 
-> **Status:** Module 1 in progress. Lectures 1.1-1.4 are available; Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
+> **Status:** Module 1 is complete: Lectures 1.1-1.5 are available; Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
 
 ## Learning objectives (whole course)
 
@@ -79,8 +79,10 @@ The `lecture-1.1-*` tags keep the original root layout; the demo moved to `demos
 | 1.1 Why traditional testing is not enough for LLM applications | `lecture-1.1-start` | `lecture-1.1-end` | `lecture-1.1-detected`, `lecture-1.1-solution` | [docs/lecture-1.1.md](docs/lecture-1.1.md) |
 | 1.2 A reproducible Promptfoo project | `lecture-1.2-start` | `lecture-1.2-end` | `lecture-1.2-solution` | [docs/lecture-1.2.md](docs/lecture-1.2.md) |
 | 1.3 Run Ollama and your first evaluation | `lecture-1.3-start` | `lecture-1.3-end` | `lecture-1.3-solution` | [docs/lecture-1.3.md](docs/lecture-1.3.md) |
+| 1.4 Connect OpenRouter without exposing a key | `lecture-1.4-start` | `lecture-1.4-end` | `lecture-1.4-solution` | [docs/lecture-1.4.md](docs/lecture-1.4.md) |
+| 1.5 Read results and fix your first failure | `lecture-1.5-start` | `lecture-1.5-end` | `lecture-1.5-solution` | [docs/lecture-1.5.md](docs/lecture-1.5.md) |
 
-Module-completion tags (`module-1-complete`, ...) are added when each module is finished.
+Module-completion tags: `module-1-complete` marks the end of Module 1. Later modules add their own.
 
 ## Run evaluations
 
@@ -90,6 +92,7 @@ npm run preflight                         # Lecture 1.2 environment check
 npm run check:ollama                      # Lecture 1.3: Ollama + model installed? (needs Ollama running)
 npx --no-install promptfoo eval -c configs/smoke-local.yaml --no-share --no-cache --max-concurrency 1   # Lecture 1.3 (local model)
 py -3 _course_tools/with_openrouter_key.py --self-test   # Lecture 1.4: offline guard test (python3 on macOS/Linux)
+npx --no-install promptfoo eval -c configs/intro.yaml --no-share --no-cache --max-concurrency 1   # Lecture 1.5: offline fixture, weak check (exit 0)
 cd demos/lecture-1.1 && npm ci && npm run eval:intro   # Lecture 1.1 demonstration
 ```
 

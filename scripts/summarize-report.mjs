@@ -10,11 +10,14 @@ export function summarize(report, { full = false, width = 110 } = {}) {
   const lines = [`passed=${stats.successes ?? 0} failed=${stats.failures ?? 0} errors=${stats.errors ?? 0}`];
   for (const r of results) {
     const label = Object.values(r.vars ?? {}).join(",") || r.description || "(no vars)";
-    const status = r.error ? "ERROR" : r.success ? "PASS" : "FAIL";
-    const body = r.error
+    // Promptfoo also copies assertion messages into r.error; failureReason 1 means assertion failure.
+    const isError = Boolean(r.error) && r.failureReason !== 1;
+    const status = isError ? "ERROR" : r.success ? "PASS" : "FAIL";
+    const body = isError
       ? `provider error: ${r.error}`
       : String(r.response?.output ?? "").replace(/\s*\n+\s*/g, " / ");
-    const detail = r.error || r.success ? "" : ` | ${r.gradingResult?.reason ?? ""}`;
+    const failed = (r.gradingResult?.componentResults ?? []).filter((c) => !c.pass).map((c) => c.reason);
+    const detail = isError || r.success ? "" : ` | ${(failed.length ? failed : [r.gradingResult?.reason ?? ""]).join("; ")}`;
     const text = full || body.length <= width ? body : `${body.slice(0, width - 3)}...`;
     lines.push(`${status.padEnd(5)} ${label.padEnd(8)} ${text}${detail}`);
   }

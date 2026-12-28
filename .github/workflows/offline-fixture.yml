@@ -39,6 +39,29 @@ jobs:
           rm -f configs/smoke-cloud-paid.ci.yaml
           test "$code" -eq 2
 
+  lecture-1-5-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Weak check passes the wrong answer (exit 0)
+        run: npx --no-install promptfoo eval -c configs/intro.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-weak.json
+      - name: Strengthened check catches the wrong answer (exit 100)
+        run: |
+          sed 's/mode: correct-policy/mode: wrong-policy/' configs/intro-fixed.yaml > configs/intro-fixed.wrong.ci.yaml
+          set +e
+          npx --no-install promptfoo eval -c configs/intro-fixed.wrong.ci.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-strong-wrong.json
+          code=$?
+          rm -f configs/intro-fixed.wrong.ci.yaml
+          test "$code" -eq 100
+      - name: Strengthened check passes the correct answer (exit 0)
+        run: npx --no-install promptfoo eval -c configs/intro-fixed.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-strong-correct.json
+
   lecture-1-1-fixture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
