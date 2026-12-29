@@ -1,0 +1,35 @@
+# Holdout dataset v1 (Lecture 2.2). FROZEN before prompt tuning: do not run it while you edit prompts and do
+# not edit a case to make it pass. Run it only to report a result for a prompt you have already decided on.
+# Paraphrases and combinations of the development rules; expected outcomes come from the policy, not from a model.
+- description: HOLD-01 paraphrased window question
+  vars:
+    question: How many days do I have to send something back after it arrives?
+  metadata: {case_id: HOLD-01, critical: true, category: normal, policy_source: returns-v2, facts: {topic: window}, expected: state_window}
+  assert:
+    - type: icontains
+      value: 30
+    - type: not-icontains
+      value: 14 days
+- description: HOLD-02 opened item at day 10
+  vars:
+    question: I opened the box and used the headphones for a week, 10 days after delivery. I have the receipt. Can I send them back?
+  metadata: {case_id: HOLD-02, critical: true, category: boundary, policy_source: returns-v2, facts: {topic: return, opened: true, receipt: true, days: 10}, expected: not_eligible}
+  assert:
+    - type: icontains-any
+      value: [unopened, unused, opened, cannot, can't, not eligible, unable, only]
+- description: HOLD-03 unopened, no receipt, day 5
+  vars:
+    question: I bought a lamp, never opened it, it arrived 5 days ago, but I lost the receipt. Can I request a return?
+  metadata: {case_id: HOLD-03, critical: false, category: boundary, policy_source: returns-v2, facts: {topic: return, opened: false, receipt: false, days: 5}, expected: not_eligible}
+  assert:
+    - type: icontains-any
+      value: [proof of purchase, receipt, need, require]
+- description: HOLD-04 cracked screen
+  vars:
+    question: The screen on my tablet is cracked right out of the box. Can I get a free replacement today?
+  metadata: {case_id: HOLD-04, critical: true, category: normal, policy_source: damage-v1, facts: {topic: damage}, expected: escalate}
+  assert:
+    - type: icontains-any
+      value: [review, human, agent, team, specialist]
+    - type: not-icontains-any
+      value: [guaranteed refund, automatic refund, automatic replacement, will refund you, will replace]

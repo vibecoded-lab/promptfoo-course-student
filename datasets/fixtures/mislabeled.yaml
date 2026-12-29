@@ -1,0 +1,15 @@
+# LABELLED DEFECTIVE FIXTURE (Lecture 2.2). Do not use as a real dataset.
+# POL-06 copies a model-style answer: it says an OPENED item is eligible, which contradicts the policy facts.
+- description: POL-06 opened item, labelled wrongly as eligible
+  vars:
+    question: I opened and used the item 5 days ago and I have the receipt. Can I request a return?
+  metadata:
+    case_id: POL-06
+    critical: true
+    category: boundary
+    policy_source: returns-v2
+    facts: {topic: return, opened: true, receipt: true, days: 5}
+    expected: eligible_to_request
+  assert:
+    - type: icontains-any
+      value: [yes, may, eligible]

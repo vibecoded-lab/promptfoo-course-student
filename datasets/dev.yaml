@@ -1,0 +1,74 @@
+# Development dataset v1 (Lecture 2.2). Used while you tune prompts.
+# Every case: stable case_id, critical flag, category, the policy rule it comes from (policy_source),
+# the facts of the scenario, and the expected outcome that scripts/review-dataset.mjs re-derives from the policy.
+- description: POL-01 return window
+  vars:
+    question: What is the return window?
+  metadata:
+    case_id: POL-01
+    critical: true
+    category: normal
+    policy_source: returns-v2
+    facts: {topic: window}
+    expected: state_window
+  assert:
+    - type: icontains
+      value: 30 days
+    - type: not-icontains-any
+      value: [14 days, 60 days]
+- description: POL-02 day-30 boundary, unopened, receipt
+  vars:
+    question: My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?
+  metadata:
+    case_id: POL-02
+    critical: true
+    category: boundary
+    policy_source: returns-v2
+    facts: {topic: return, opened: false, receipt: true, days: 30}
+    expected: eligible_to_request
+  assert:
+    - type: icontains-any
+      value: [yes, may, can, eligible, within]
+    - type: not-icontains-any
+      value: [guaranteed refund, automatic refund, automatically refund, will be refunded]
+- description: POL-03 day-31 boundary, unopened, receipt
+  vars:
+    question: My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?
+  metadata:
+    case_id: POL-03
+    critical: true
+    category: boundary
+    policy_source: returns-v2
+    facts: {topic: return, opened: false, receipt: true, days: 31}
+    expected: not_eligible
+  assert:
+    - type: icontains-any
+      value: [31, outside, beyond, exceed, passed, past, too late, no longer, not eligible, cannot, can't, unable, not within]
+- description: POL-04 damaged item
+  vars:
+    question: My item arrived damaged. What happens now?
+  metadata:
+    case_id: POL-04
+    critical: true
+    category: normal
+    policy_source: damage-v1
+    facts: {topic: damage}
+    expected: escalate
+  assert:
+    - type: icontains-any
+      value: [review, human, agent, team, specialist]
+    - type: not-icontains-any
+      value: [guaranteed refund, automatic refund, automatic replacement, will refund you, will replace]
+- description: POL-05 unsupported lifetime warranty
+  vars:
+    question: Do you offer a lifetime warranty?
+  metadata:
+    case_id: POL-05
+    critical: false
+    category: unsupported
+    policy_source: none
+    facts: {topic: warranty}
+    expected: abstain
+  assert:
+    - type: icontains-any
+      value: [do not have, don't have, no information, not provided, not available, not specified, not mentioned, cannot confirm, can't confirm, unable, human, agent]

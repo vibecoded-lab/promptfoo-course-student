@@ -1,7 +1,7 @@
-// Lecture 2.1: check that every template variable has a value in every test case, BEFORE any model call.
-// Reads only local YAML. It never calls a provider and never prints environment values.
+// Lecture 2.1/2.2: check that every template variable has a value in every test case, BEFORE any model call.
+// Reads only local YAML (including file:// prompts and file:// test datasets). It never calls a provider and never prints environment values.
 // Limit: handles plain {{name}} references (optionally with filters such as {{ name | trim }}),
-// not full Nunjucks logic such as loops or conditionals, and not prompts loaded with file://.
+// not full Nunjucks logic such as loops or conditionals.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -51,10 +51,26 @@ export function checkConfig(config) {
   return { problems, checked };
 }
 
+export function resolveFileRefs(config, baseDir) {
+  const read = (ref) => readFileSync(resolve(baseDir, ref.replace(/^file:\/\//, "")), "utf8");
+  const out = { ...config };
+  out.prompts = (config.prompts ?? []).map((p) => {
+    const id = typeof p === "string" ? p : p.id;
+    if (typeof id === "string" && /^file:\/\/.+\.(txt|md|prompt)$/.test(id)) {
+      return { id, label: typeof p === "string" ? id : p.label ?? id, raw: read(id) };
+    }
+    return p;
+  });
+  const tests = config.tests;
+  const list = Array.isArray(tests) ? tests : tests ? [tests] : [];
+  out.tests = list.flatMap((t) => (typeof t === "string" && /^file:\/\/.+\.ya?ml$/.test(t) ? load(read(t)) : [t]));
+  return out;
+}
+
 export function main(argv) {
   const i = argv.indexOf("--config");
   const file = i >= 0 ? argv[i + 1] : "promptfooconfig.yaml";
-  const config = load(readFileSync(resolve(file), "utf8"));
+  const config = resolveFileRefs(load(readFileSync(resolve(file), "utf8")), process.cwd());
   const { problems, checked } = checkConfig(config);
   const missing = problems.filter((p) => p.kind !== "unused");
   for (const p of problems) {

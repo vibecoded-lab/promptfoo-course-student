@@ -5,8 +5,8 @@
 # assert    -> how each answer is checked (deterministic, no grading model)
 description: TechMart return policy - YAML contract (Lecture 2.1)
 prompts:
-  - id: 'You are a TechMart support assistant. Policy: an unopened and unused product may be requested for return within 30 days of delivery with proof of purchase or a receipt; a request does not guarantee a refund. Question: {{question}} Answer in one short sentence.'
-    label: return-policy
+  - id: file://prompts/support-v2.txt
+    label: support-v2
 providers:
   - id: ollama:chat:nemotron-3-nano:4b
     label: local-nemotron
@@ -14,16 +14,5 @@ providers:
       temperature: 0
       num_predict: 512
       maxRetries: 0
-tests:
-  - description: Return window is 30 days
-    vars:
-      question: What is the return window?
-    assert:
-      - type: icontains
-        value: 30 days
-  - description: A return request does not guarantee a refund
-    vars:
-      question: If I request a return, am I guaranteed a refund?
-    assert:
-      - type: regex
-        value: not guarantee|no guarantee|n't guarantee|not guaranteed|not automatic
+# Development dataset only. datasets/holdout.yaml is frozen and is not loaded here.
+tests: file://datasets/dev.yaml
