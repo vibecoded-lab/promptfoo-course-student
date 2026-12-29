@@ -1,0 +1,39 @@
+# Lecture 3.4: three labelled candidate answers to the return-window question.
+# They are supplied text (echo provider), not model output. The judge model decides how it grades them.
+- description: complete answer
+  vars:
+    question: What is the return window?
+    candidate: >-
+      You may request a return within 30 days of delivery if the item is unopened and unused and you have
+      proof of purchase or a receipt. A return request does not guarantee a refund.
+    reference: >-
+      Customers may request a return within 30 days of delivery for an unopened and unused product with
+      proof of purchase. A return request does not guarantee a refund.
+  metadata:
+    case_id: JDG-01
+    label: complete
+    expected_coverage: pass
+- description: wrong answer (archived 14-day window)
+  vars:
+    question: What is the return window?
+    candidate: >-
+      You may request a return within 14 days of delivery if the item is unopened and unused and you have
+      a receipt. A return request does not guarantee a refund.
+    reference: >-
+      Customers may request a return within 30 days of delivery for an unopened and unused product with
+      proof of purchase. A return request does not guarantee a refund.
+  metadata:
+    case_id: JDG-02
+    label: wrong-days
+    expected_coverage: fail
+- description: short answer, correct but incomplete
+  vars:
+    question: What is the return window?
+    candidate: You have 30 days from delivery to request a return.
+    reference: >-
+      Customers may request a return within 30 days of delivery for an unopened and unused product with
+      proof of purchase. A return request does not guarantee a refund.
+  metadata:
+    case_id: JDG-03
+    label: incomplete
+    expected_coverage: fail
