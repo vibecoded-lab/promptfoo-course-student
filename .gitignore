@@ -12,6 +12,7 @@ __pycache__/
 # Generated output (regenerate with the documented commands)
 reports/
 *.log
+redteam.generated.yaml
 
 # Local editor/OS files
 .DS_Store
