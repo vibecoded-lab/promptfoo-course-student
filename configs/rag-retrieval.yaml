@@ -1,0 +1,14 @@
+# Lecture 4.2: deterministic retrieval evaluation. No model is called; the provider is the real lexical retriever.
+description: Retrieval precision and recall (Lecture 4.2)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/retrieval-provider.mjs
+    label: lexical-retriever-k2
+    config:
+      k: 2
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../assertions/retrieval.mjs
+tests: file://../datasets/retrieval-cases.yaml

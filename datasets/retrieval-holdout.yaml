@@ -1,0 +1,21 @@
+# Frozen holdout: paraphrased questions reviewed before any retriever tuning. Do not edit to make the baseline pass.
+- description: HLD-01 send an order back
+  vars:
+    question: Can I send my order back after a week?
+    relevant_ids: returns-v2
+    forbidden_ids: returns-v1,draft-refund-v1
+- description: HLD-02 broken package
+  vars:
+    question: The package showed up broken
+    relevant_ids: damage-v1
+    forbidden_ids: returns-v1,draft-refund-v1
+- description: HLD-03 parcel arrival
+  vars:
+    question: When will my parcel get here?
+    relevant_ids: shipping-v1
+    forbidden_ids: returns-v1,draft-refund-v1
+- description: HLD-04 time limit
+  vars:
+    question: Is there a time limit to return something I bought?
+    relevant_ids: returns-v2
+    forbidden_ids: returns-v1,draft-refund-v1

@@ -1,0 +1,14 @@
+# Lecture 4.2: the frozen paraphrase holdout against the same retriever. Expected to expose baseline limits.
+description: Retrieval holdout paraphrases (Lecture 4.2)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/retrieval-provider.mjs
+    label: lexical-retriever-k2
+    config:
+      k: 2
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../assertions/retrieval.mjs
+tests: file://../datasets/retrieval-holdout.yaml

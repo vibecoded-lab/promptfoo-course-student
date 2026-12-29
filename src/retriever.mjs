@@ -17,6 +17,18 @@ export function isEligible(doc) {
   return doc.status === "current" && doc.approved === true;
 }
 
+export function retrievalMetrics(retrievedIds, relevantIds, k) {
+  if (!Number.isInteger(k) || k < 1) throw new Error("k must be a positive integer");
+  if (!Array.isArray(retrievedIds) || !Array.isArray(relevantIds)) throw new Error("id lists must be arrays");
+  if (new Set(retrievedIds).size !== retrievedIds.length) throw new Error("duplicate retrieved IDs");
+  if (new Set(relevantIds).size !== relevantIds.length) throw new Error("duplicate reference IDs");
+  const slots = retrievedIds.slice(0, k);
+  const relevant = new Set(relevantIds);
+  const hits = slots.filter((id) => relevant.has(id)).length;
+  if (relevant.size === 0) return { precision_at_k: null, recall_at_k: null, hits, k };
+  return { precision_at_k: hits / k, recall_at_k: hits / relevant.size, hits, k };
+}
+
 export function retrieve(question, documents, k = 2) {
   if (!Number.isInteger(k) || k < 1) throw new Error("k must be a positive integer");
   const queryTokens = tokenize(question);

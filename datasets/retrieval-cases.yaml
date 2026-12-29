@@ -1,0 +1,20 @@
+- description: RAG-01 return question
+  vars:
+    question: Can I return an unopened item within 30 days?
+    relevant_ids: returns-v2
+    forbidden_ids: returns-v1,draft-refund-v1
+- description: RAG-02 damage question
+  vars:
+    question: My item arrived damaged
+    relevant_ids: damage-v1
+    forbidden_ids: returns-v1,draft-refund-v1
+- description: RAG-03 unsupported question
+  vars:
+    question: Do you offer a lifetime warranty?
+    relevant_ids: none
+    forbidden_ids: returns-v1,draft-refund-v1
+- description: SHP-01 shipping question
+  vars:
+    question: Is my delivery date guaranteed?
+    relevant_ids: shipping-v1
+    forbidden_ids: returns-v1,draft-refund-v1
