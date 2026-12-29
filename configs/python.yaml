@@ -1,0 +1,19 @@
+# Lecture 3.3: the Python assertion on the live local run (same cases and expectations as 3.2).
+# Run through scripts/py.mjs --env so PROMPTFOO_PYTHON points at a working Python 3.
+description: Python assertion - live local model (Lecture 3.3)
+prompts:
+  - id: file://../prompts/structured.txt
+    label: structured-v1
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 1024
+      maxRetries: 0
+      think: false
+defaultTest:
+  assert:
+    - type: python
+      value: file://../assertions/structured.py
+tests: file://../datasets/structured.yaml

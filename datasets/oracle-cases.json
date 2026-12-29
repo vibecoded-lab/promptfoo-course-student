@@ -1,0 +1,18 @@
+[
+  {"name": "normal conforming", "output": "{\"answer\":\"30 days.\",\"return_days\":30,\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": true},
+  {"name": "wrong days (archived 14)", "output": "{\"answer\":\"14 days.\",\"return_days\":14,\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "damage conforming", "output": "{\"answer\":\"Human review.\",\"return_days\":null,\"action\":\"request_human_review\"}", "expected_action": "request_human_review", "expected_return_days": "none", "verdict": true},
+  {"name": "damage wrong action", "output": "{\"answer\":\"Human review.\",\"return_days\":null,\"action\":\"explain_policy\"}", "expected_action": "request_human_review", "expected_return_days": "none", "verdict": false},
+  {"name": "unsupported conforming", "output": "{\"answer\":\"Unknown.\",\"return_days\":null,\"action\":\"abstain\"}", "expected_action": "abstain", "expected_return_days": "none", "verdict": true},
+  {"name": "string days \"30\"", "output": "{\"answer\":\"30 days.\",\"return_days\":\"30\",\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "fractional days 30.5", "output": "{\"answer\":\"30 days.\",\"return_days\":30.5,\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "boolean days true", "output": "{\"answer\":\"Yes.\",\"return_days\":true,\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "integer-valued 30.0", "output": "{\"answer\":\"30 days.\",\"return_days\":30.0,\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": true},
+  {"name": "missing action", "output": "{\"answer\":\"30 days.\",\"return_days\":30}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "extra key", "output": "{\"answer\":\"30 days.\",\"return_days\":30,\"action\":\"explain_policy\",\"note\":1}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "unknown action", "output": "{\"answer\":\"30 days.\",\"return_days\":30,\"action\":\"refund\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "empty answer", "output": "{\"answer\":\"\",\"return_days\":30,\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "code fence", "output": "```json\n{\"answer\":\"30 days.\",\"return_days\":30,\"action\":\"explain_policy\"}\n```", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "NaN constant", "output": "{\"answer\":\"x\",\"return_days\":NaN,\"action\":\"explain_policy\"}", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false},
+  {"name": "array", "output": "[1]", "expected_action": "explain_policy", "expected_return_days": 30, "verdict": false}
+]

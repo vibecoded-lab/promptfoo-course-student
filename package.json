@@ -17,6 +17,8 @@
     "check:contract": "node scripts/check-contract.mjs",
     "check:business": "node --test tests/business-rules.test.mjs",
     "show:reasons": "node scripts/show-reasons.mjs",
+    "test:python": "node scripts/py.mjs -m unittest discover -s tests -p \"test_*.py\"",
+    "check:agreement": "node scripts/oracle-agreement.mjs",
     "check:note": "node scripts/check-experiment-note.mjs",
     "check:exercise-1.3": "node exercises/1.3/check-exercise.mjs"
   },
