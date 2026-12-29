@@ -4,6 +4,7 @@
   "description": "TechMart Support QA: Promptfoo course project",
   "scripts": {
     "test": "node --test",
+    "test:integration": "node --test tests/http.integration.test.mjs tests/mcp.integration.test.mjs",
     "preflight": "node scripts/preflight.mjs",
     "check:exercise-1.2": "node exercises/1.2/check-clean-copy.mjs",
     "check:vars": "node scripts/check-vars.mjs",
@@ -34,5 +35,9 @@
   "devDependencies": {
     "js-yaml": "5.5.0",
     "promptfoo": "0.128.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
   }
 }
