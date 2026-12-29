@@ -1,22 +1,29 @@
-description: Default configuration - local Ollama route (Lecture 1.3)
+# Lecture 2.1: the evaluation contract.
+# prompts   -> what is sent to the model (one named template)
+# providers -> which model answers (local Ollama only; no hosted request path)
+# tests     -> which scenarios run; `vars` fills the {{placeholders}} in the prompt
+# assert    -> how each answer is checked (deterministic, no grading model)
+description: TechMart return policy - YAML contract (Lecture 2.1)
 prompts:
-  - 'Reply with the single word {{word}} and nothing else.'
+  - id: 'You are a TechMart support assistant. Policy: an unopened and unused product may be requested for return within 30 days of delivery with proof of purchase or a receipt; a request does not guarantee a refund. Question: {{question}} Answer in one short sentence.'
+    label: return-policy
 providers:
   - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
     config:
       temperature: 0
-      num_predict: 64
+      num_predict: 512
       maxRetries: 0
 tests:
-  - description: Local model responds to a small formatting request
+  - description: Return window is 30 days
     vars:
-      word: READY
+      question: What is the return window?
     assert:
-      - type: contains
-        value: READY
-  - description: Local model responds to a second small formatting request
+      - type: icontains
+        value: 30 days
+  - description: A return request does not guarantee a refund
     vars:
-      word: HELLO
+      question: If I request a return, am I guaranteed a refund?
     assert:
-      - type: contains
-        value: HELLO
+      - type: regex
+        value: not guarantee|no guarantee|n't guarantee|not guaranteed|not automatic
