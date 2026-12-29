@@ -1,0 +1,16 @@
+# Lecture 3.5: threshold semantics with a scripted grader (no model). threshold 0.8 is a score cutoff.
+description: Threshold semantics - scripted grader (Lecture 3.5)
+prompts:
+  - "{{candidate}}"
+providers:
+  - id: echo
+    label: echo-fixture-target
+defaultTest:
+  options:
+    provider: file://../fixtures/scripted-judge.mjs
+  assert:
+    - type: llm-rubric
+      metric: rubric
+      threshold: 0.8
+      value: Grade the candidate against the return policy.
+tests: file://../datasets/threshold-cases.yaml

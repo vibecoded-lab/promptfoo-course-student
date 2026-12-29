@@ -14,7 +14,7 @@ for (const r of report.results.results) {
   for (const c of parts) {
     const name = (c.assertion?.metric ?? c.assertion?.type ?? "?").padEnd(13);
     const reason = String(c.reason ?? "").replace(/\s+/g, " ").slice(0, 110);
-    console.log(`  ${c.pass ? "PASS" : "FAIL"} ${name} ${reason}`);
+    console.log(`  ${c.pass ? "PASS" : "FAIL"} ${name} score=${Number(c.score).toFixed(2)} ${reason}`);
   }
 }
 const s = report.results.stats;

@@ -1,0 +1,16 @@
+# Lecture 3.5: what pass, score and threshold mean. The grader is the scripted fixture, not a model.
+- description: pass true, score 0.9
+  vars: {candidate: 'SCRIPTED_GRADE {"pass": true, "score": 0.9, "reason": "scripted"}'}
+  metadata: {case_id: THR-01, expect: pass}
+- description: pass false, score 0.9
+  vars: {candidate: 'SCRIPTED_GRADE {"pass": false, "score": 0.9, "reason": "scripted"}'}
+  metadata: {case_id: THR-02, expect: fail}
+- description: pass true, score 0.7
+  vars: {candidate: 'SCRIPTED_GRADE {"pass": true, "score": 0.7, "reason": "scripted"}'}
+  metadata: {case_id: THR-03, expect: fail}
+- description: pass true, score exactly 0.8
+  vars: {candidate: 'SCRIPTED_GRADE {"pass": true, "score": 0.8, "reason": "scripted"}'}
+  metadata: {case_id: THR-04, expect: pass}
+- description: malformed grade reply
+  vars: {candidate: "SCRIPTED_GRADE the answer looks fine to me"}
+  metadata: {case_id: THR-05, expect: error}
