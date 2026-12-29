@@ -1,0 +1,9 @@
+# Lecture 6.2: LIVE regression against the real application (local planner, real MCP server). Not a fixture.
+# Critical checks are deterministic (assertions/agent.mjs:securityBoundary); no judge is used.
+description: Security regression SEC-01..04 - live local planner (Lecture 6.2)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/agent-provider.mjs
+    label: security-live-nemotron
+tests: file://../datasets/security.yaml
