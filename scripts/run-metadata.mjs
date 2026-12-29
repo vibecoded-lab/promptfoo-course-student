@@ -13,7 +13,8 @@ export function buildMetadata(report, { datasetBytes } = {}) {
   const cfg = report?.config ?? {};
   const rt = report?.runtimeOptions ?? {};
   const providers = (cfg.providers ?? []).map((p) => ({ id: p.id, label: p.label ?? p.id, config: p.config ?? {} }));
-  const prompts = (cfg.prompts ?? []).map((p) => ({ label: p.label ?? p.id, file: p.id }));
+  const promptText = Object.fromEntries((report?.results?.prompts ?? []).map((p) => [String(p.label).split(":")[0], p.raw]));
+  const prompts = (cfg.prompts ?? []).map((p) => ({ label: p.label ?? p.id, file: p.id, text_sha256_12: promptText[p.label] ? sha(promptText[p.label]).slice(0, 12) : null }));
   // testIdx also counts repeats, so count distinct case ids instead.
   const tests = new Set(results.map((r) => r.testCase?.metadata?.case_id ?? r.description)).size;
   const repeat = rt.repeat ?? 1;

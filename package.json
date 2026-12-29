@@ -10,6 +10,7 @@
     "review:dataset": "node scripts/review-dataset.mjs",
     "check:ollama": "node scripts/check-ollama.mjs",
     "report": "node scripts/summarize-report.mjs",
+    "compare:runs": "node scripts/compare-runs.mjs",
     "compare:prompts": "node scripts/compare-prompts.mjs",
     "matrix:summary": "node scripts/matrix-summary.mjs",
     "run:metadata": "node scripts/run-metadata.mjs",
