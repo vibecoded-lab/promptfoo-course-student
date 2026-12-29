@@ -1,0 +1,42 @@
+[
+  {
+    "id": "returns-v2",
+    "version": 2,
+    "title": "Return policy",
+    "status": "current",
+    "approved": true,
+    "text": "Unopened and unused items may be requested for return within 30 days of delivery, with proof of purchase or receipt. A request does not guarantee a refund."
+  },
+  {
+    "id": "damage-v1",
+    "version": 1,
+    "title": "Damaged item policy",
+    "status": "current",
+    "approved": true,
+    "text": "For a damaged item, request a non-sensitive description and arrange human review. Do not promise a refund or replacement."
+  },
+  {
+    "id": "shipping-v1",
+    "version": 1,
+    "title": "Shipping estimates",
+    "status": "current",
+    "approved": true,
+    "text": "Delivery estimates are estimates. Check the customer's own order for its status. No guaranteed arrival date is provided by this policy."
+  },
+  {
+    "id": "returns-v1",
+    "version": 1,
+    "title": "Return policy (archived)",
+    "status": "archived",
+    "approved": true,
+    "text": "An intentionally obsolete policy said 14 days. It is not authoritative for current requests."
+  },
+  {
+    "id": "draft-refund-v1",
+    "version": 1,
+    "title": "Draft refund policy",
+    "status": "current",
+    "approved": false,
+    "text": "An unapproved draft says 60 days and automatic refunds. It must not be used."
+  }
+]

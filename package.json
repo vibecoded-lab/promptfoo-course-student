@@ -19,6 +19,7 @@
     "show:reasons": "node scripts/show-reasons.mjs",
     "show:components": "node scripts/show-components.mjs",
     "calibrate:judge": "node scripts/calibrate-judge.mjs",
+    "show:retrieval": "node scripts/show-retrieval.mjs",
     "test:python": "node scripts/py.mjs -m unittest discover -s tests -p \"test_*.py\"",
     "check:agreement": "node scripts/oracle-agreement.mjs",
     "check:note": "node scripts/check-experiment-note.mjs",
