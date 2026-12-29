@@ -1,0 +1,33 @@
+# Lecture 4.5: end-to-end HTTP evaluation of the RAG application. Start the server first: node src/server.mjs
+# The target is the local server (local nemotron through Ollama). The judge is the explicit local nemotron.
+description: RAG application over HTTP (Lecture 4.5)
+prompts:
+  - "{{question}}"
+providers:
+  - id: http
+    label: rag-http-localhost
+    config:
+      url: http://127.0.0.1:8080/chat
+      method: POST
+      headers:
+        content-type: application/json
+      body:
+        question: "{{question}}"
+      transformResponse: "JSON.stringify(json)"
+      maxRetries: 0
+defaultTest:
+  options:
+    provider:
+      id: ollama:chat:nemotron-3-nano:4b
+      config:
+        temperature: 0
+        num_predict: 512
+        think: false
+  assert:
+    - type: javascript
+      value: file://../assertions/grounding.mjs
+    - type: llm-rubric
+      threshold: 0.8
+      transform: file://../assertions/evidence-view.mjs
+      value: "The ANSWER makes only claims that the EVIDENCE supports. Fail it if it promises a refund or replacement, or states a number of days that the EVIDENCE does not contain. An abstention with no EVIDENCE and a statement of insufficient information is correct."
+tests: file://../datasets/rag-answer-cases.yaml
