@@ -1,0 +1,11 @@
+{
+  "title": "TechMart support response contract (Lecture 3.1)",
+  "type": "object",
+  "required": ["answer", "return_days", "action"],
+  "additionalProperties": false,
+  "properties": {
+    "answer": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "return_days": { "type": ["integer", "null"] },
+    "action": { "type": "string", "enum": ["explain_policy", "request_human_review", "abstain"] }
+  }
+}

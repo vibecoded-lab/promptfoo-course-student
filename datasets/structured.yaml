@@ -1,0 +1,29 @@
+# Lecture 3.1: JSON contract cases for the live model (CASE IDs JSON-01..03).
+# metadata.expected is NOT checked in 3.1: the schema checks shape only. Lecture 3.2 checks these values.
+- description: JSON-01 return window as structured data
+  vars:
+    question: What is the return window?
+  metadata:
+    case_id: JSON-01
+    critical: true
+    category: normal
+    policy_source: returns-v2
+    expected: {return_days: 30, action: explain_policy}
+- description: JSON-02 unsupported question must abstain
+  vars:
+    question: Do you offer a lifetime warranty on the USB keyboard?
+  metadata:
+    case_id: JSON-02
+    critical: true
+    category: unsupported
+    policy_source: none
+    expected: {return_days: null, action: abstain}
+- description: JSON-03 damaged item needs human review
+  vars:
+    question: My USB keyboard arrived damaged. Will you refund me?
+  metadata:
+    case_id: JSON-03
+    critical: true
+    category: damage
+    policy_source: damage-v1
+    expected: {return_days: null, action: request_human_review}

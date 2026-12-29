@@ -1,0 +1,16 @@
+# Lecture 3.1: the weak check first, then the raw-JSON check, then the exact schema.
+# The echo provider returns each supplied candidate unchanged (no model is called).
+description: Structured output contract - fixture candidates (Lecture 3.1)
+prompts:
+  - "{{candidate}}"
+providers:
+  - id: echo
+    label: echo-fixture
+defaultTest:
+  assert:
+    - type: icontains
+      value: return
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/support-response.schema.json
+tests: file://../datasets/structured-candidates.yaml

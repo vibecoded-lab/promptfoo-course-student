@@ -14,6 +14,7 @@
     "compare:prompts": "node scripts/compare-prompts.mjs",
     "matrix:summary": "node scripts/matrix-summary.mjs",
     "run:metadata": "node scripts/run-metadata.mjs",
+    "check:contract": "node scripts/check-contract.mjs",
     "check:note": "node scripts/check-experiment-note.mjs",
     "check:exercise-1.3": "node exercises/1.3/check-exercise.mjs"
   },

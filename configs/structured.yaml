@@ -1,0 +1,17 @@
+# Lecture 3.1: live local structured run. Raw output is kept in the report even when it is invalid.
+description: Structured output contract - live local model (Lecture 3.1)
+prompts:
+  - id: file://../prompts/structured.txt
+    label: structured-v1
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 1024
+      maxRetries: 0
+defaultTest:
+  assert:
+    - type: is-json
+      value: file://../schemas/support-response.schema.json
+tests: file://../datasets/structured.yaml

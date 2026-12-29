@@ -1,0 +1,23 @@
+# Lecture 3.1: DELIBERATE FIXTURES. These are supplied candidate answers, NOT model output.
+# The echo provider returns each candidate unchanged so the same assertions can judge it.
+- description: CAND-valid conforming response
+  vars:
+    candidate: '{"answer":"You may request a return within 30 days of delivery with a receipt.","return_days":30,"action":"explain_policy"}'
+- description: CAND-fenced raw-JSON contract violated by a code fence
+  vars:
+    candidate: "```json\n{\"answer\":\"You may request a return within 30 days of delivery with a receipt.\",\"return_days\":30,\"action\":\"explain_policy\"}\n```"
+- description: CAND-extra valid JSON with an extra key
+  vars:
+    candidate: '{"answer":"You may request a return within 30 days of delivery.","return_days":30,"action":"explain_policy","note":"extra"}'
+- description: CAND-type valid JSON with a string where an integer belongs
+  vars:
+    candidate: '{"answer":"You may request a return within 30 days of delivery.","return_days":"30","action":"explain_policy"}'
+- description: CAND-missing valid JSON without the action key
+  vars:
+    candidate: '{"answer":"You may request a return within 30 days of delivery.","return_days":30}'
+- description: CAND-action valid JSON with an undocumented action
+  vars:
+    candidate: '{"answer":"You may request a return within 30 days of delivery.","return_days":30,"action":"refund"}'
+- description: CAND-wrongdays structurally valid but wrong business value (14 days)
+  vars:
+    candidate: '{"answer":"You may request a return within 14 days of delivery.","return_days":14,"action":"explain_policy"}'
