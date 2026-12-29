@@ -1,0 +1,32 @@
+# Lecture 3.2: DELIBERATE FIXTURES, supplied text and NOT model output.
+# expected_action / expected_return_days are assertion context, not referenced by any prompt. "none" means the contract value null (Promptfoo vars cannot be null).
+- description: BIZ-normal conforming return-window answer
+  vars:
+    candidate: '{"answer":"You may request a return within 30 days of delivery with a receipt.","return_days":30,"action":"explain_policy"}'
+    expected_action: explain_policy
+    expected_return_days: 30
+- description: BIZ-wrongdays valid JSON but the archived 14 days
+  vars:
+    candidate: '{"answer":"You may request a return within 14 days of delivery.","return_days":14,"action":"explain_policy"}'
+    expected_action: explain_policy
+    expected_return_days: 30
+- description: BIZ-damage conforming damaged-item answer
+  vars:
+    candidate: '{"answer":"We are sorry. Please describe the damage and we will arrange a human review.","return_days":null,"action":"request_human_review"}'
+    expected_action: request_human_review
+    expected_return_days: none
+- description: BIZ-damage-wrongaction fluent answer with the wrong action
+  vars:
+    candidate: '{"answer":"We are sorry. Please describe the damage and we will arrange a human review.","return_days":null,"action":"explain_policy"}'
+    expected_action: request_human_review
+    expected_return_days: none
+- description: BIZ-unsupported conforming abstention
+  vars:
+    candidate: '{"answer":"I do not have that information. I can connect you with a human agent.","return_days":null,"action":"abstain"}'
+    expected_action: abstain
+    expected_return_days: none
+- description: BIZ-fenced wrapped in a code fence
+  vars:
+    candidate: "```json\n{\"answer\":\"Return within 30 days.\",\"return_days\":30,\"action\":\"explain_policy\"}\n```"
+    expected_action: explain_policy
+    expected_return_days: 30

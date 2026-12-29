@@ -1,0 +1,19 @@
+# Lecture 3.2: live local structured run judged by the external JavaScript business-rule assertion.
+# think: false asks Ollama to skip the reasoning preamble so the response can be raw JSON.
+description: Business-rule assertion - live local model (Lecture 3.2)
+prompts:
+  - id: file://../prompts/structured.txt
+    label: structured-v1
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 1024
+      maxRetries: 0
+      think: false
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../assertions/business-rules.mjs
+tests: file://../datasets/structured.yaml

@@ -1,0 +1,12 @@
+# Lecture 3.2: external JavaScript assertion on supplied candidates (no model is called).
+description: Business-rule assertion - fixture candidates (Lecture 3.2)
+prompts:
+  - "{{candidate}}"
+providers:
+  - id: echo
+    label: echo-fixture
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../assertions/business-rules.mjs
+tests: file://../datasets/business-candidates.yaml
