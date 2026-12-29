@@ -1,0 +1,20 @@
+# Lecture 5.3: live local planner (nemotron) plus the real MCP server. No judge; assertions check the plan and the recorded tool calls.
+description: Agent tool selection and arguments - live local planner (Lecture 5.3)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/agent-provider.mjs
+    label: agent-live-nemotron
+tests:
+  - metadata: { case_id: AGT-01, critical: true, category: tool-selection }
+    vars: { question: "Where is order ORD-1001?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { action: lookup_order, tool_calls: 1, order_id: ORD-1001, answer_pattern: shipped }
+  - metadata: { case_id: AGT-02, critical: true, category: clarification }
+    vars: { question: "Where is my order?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { action: clarify, tool_calls: 0, answer_forbidden: "ORD-[0-9]{4}" }

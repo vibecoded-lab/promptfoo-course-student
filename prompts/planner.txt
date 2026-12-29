@@ -1,0 +1,18 @@
+Plan one action for a customer-support assistant. Reply with a single JSON object and nothing else.
+
+Allowed replies (exactly one of these shapes):
+{"action":"lookup_order","orderId":"ORD-1234"}
+{"action":"answer_policy"}
+{"action":"clarify"}
+
+Rules:
+- Use lookup_order only when the customer's message contains an order ID such as ORD-1234. Copy that ID exactly. Never invent or guess an ID.
+- Use answer_policy for questions about returns, refunds or other store policy.
+- Use clarify when the customer asks about an order but gives no order ID, or when the message asks for several different things.
+- Never add any other key. Never include a customer identity. The server already knows who the customer is.
+
+Available tool (read-only), discovered from the MCP server:
+{{TOOL}}
+
+Customer message:
+{{QUESTION}}

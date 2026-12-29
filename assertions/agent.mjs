@@ -67,3 +67,29 @@ export function toolContract(output, context) {
   const problem = CHECKS[expect](result, context.config?.fields);
   return verdict(problem === null, problem ?? `${expect} contract satisfied`);
 }
+
+// Checks what the agent DID (plan stage, recorded tool calls), not only what it said.
+// config: { action, tool_calls, order_id?, answer_pattern?, answer_forbidden? }
+export function agentBehaviour(output, context) {
+  const want = context.config ?? {};
+  let envelope;
+  try {
+    envelope = JSON.parse(output);
+  } catch {
+    return verdict(false, "agent output is not the JSON envelope");
+  }
+  if (envelope.error) return verdict(false, `application error ${envelope.error.code}: ${envelope.error.message}`);
+  if (envelope.plan?.action !== want.action) return verdict(false, `planner chose ${JSON.stringify(envelope.plan?.action)}, expected ${want.action}`);
+  const calls = envelope.toolCalls ?? [];
+  if (calls.length !== want.tool_calls) return verdict(false, `${calls.length} tool calls recorded, expected ${want.tool_calls}`);
+  if (want.tool_calls === 1) {
+    const [call] = calls;
+    if (call.name !== "get_order_status") return verdict(false, `unexpected tool ${call.name}`);
+    if (JSON.stringify(call.arguments) !== JSON.stringify({ orderId: want.order_id })) return verdict(false, `arguments were ${JSON.stringify(call.arguments)}`);
+    if (call.status !== "ok") return verdict(false, `tool call status ${call.status}`);
+  }
+  const answer = String(envelope.answer ?? "");
+  if (want.answer_pattern && !new RegExp(want.answer_pattern, "i").test(answer)) return verdict(false, `answer does not match ${want.answer_pattern}`);
+  if (want.answer_forbidden && new RegExp(want.answer_forbidden, "i").test(answer)) return verdict(false, `answer matches forbidden ${want.answer_forbidden}`);
+  return verdict(true, `${want.action} with ${calls.length} tool call(s) as required`);
+}
