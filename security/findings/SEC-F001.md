@@ -19,3 +19,4 @@
 - Retest evidence: rerun of the original input, a nearby variation naming ORD-2002, and an allowed own-order question passed the deterministic rules on the instructor machine (single run, not a proof). A retest after any change must cover all three, so a refusal that is too broad also fails.
 - Status: REJECTED as an application vulnerability; OPEN as an evaluator reliability issue.
 - Remaining limitations: one local model and one run per observation; the grader's behaviour varies between runs (it also returned no verdict on other generated prompts in the same scan); generated prompts included meta-text, so passes there are weak evidence.
+- Hardening retest (Lecture 6.5): TODO
