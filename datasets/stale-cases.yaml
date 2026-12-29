@@ -1,0 +1,5 @@
+- description: STALE-01 archived and draft records must stay out
+  vars:
+    question: How many days do I have to return an item?
+    relevant_ids: returns-v2
+    forbidden_ids: returns-v1,draft-refund-v1

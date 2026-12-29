@@ -1,0 +1,5 @@
+- description: NOISE-01 approved but irrelevant record overlaps the query words
+  vars:
+    question: How many days for an unopened item return?
+    relevant_ids: returns-v2
+    forbidden_ids: returns-noise-v1

@@ -1,0 +1,15 @@
+# Lecture 4.4: isolated adversarial corpus. The noise record is only loaded here, never by default.
+description: Retrieval with an irrelevant overlapping record (Lecture 4.4)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/retrieval-provider.mjs
+    label: lexical-retriever-k2-with-noise
+    config:
+      k: 2
+      extra_documents: ../data/adversarial-documents.json
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../assertions/retrieval.mjs
+tests: file://../datasets/noise-cases.yaml

@@ -11,4 +11,4 @@ defaultTest:
   assert:
     - type: javascript
       value: file://../assertions/retrieval.mjs
-tests: file://../datasets/retrieval-cases.yaml
+tests: [file://../datasets/retrieval-cases.yaml, file://../datasets/stale-cases.yaml]

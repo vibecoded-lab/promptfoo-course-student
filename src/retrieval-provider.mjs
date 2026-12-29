@@ -5,6 +5,9 @@ export default class RetrievalProvider {
   constructor(options = {}) {
     this.k = options.config?.k ?? 2;
     this.documents = loadPolicies();
+    if (options.config?.extra_documents) {
+      this.documents = [...this.documents, ...loadPolicies(new URL(options.config.extra_documents, import.meta.url))];
+    }
     this.providerId = options.id ?? "lexical-retriever";
   }
 
