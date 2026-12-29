@@ -1,6 +1,7 @@
-# Lecture 2.3: compare two prompt versions.
-# One independent variable: the prompt. Provider, settings, dataset and assertions are identical for both columns.
-description: TechMart prompt comparison v1 vs v2 (Lecture 2.3)
+# Lecture 2.4: a controlled matrix. Dimensions: 2 prompts x 2 local models x 5 cases x --repeat.
+# With --repeat 3 that is 2 x 2 x 5 x 3 = 60 target calls, before any grader or retry (there are none here).
+# Temperature and token budget are identical for both models; only the model differs per provider.
+description: TechMart matrix - 2 prompts x 2 local models (Lecture 2.4)
 prompts:
   - id: file://../prompts/support-v1.txt
     label: support-v1
@@ -9,6 +10,12 @@ prompts:
 providers:
   - id: ollama:chat:nemotron-3-nano:4b
     label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 512
+      maxRetries: 0
+  - id: ollama:chat:llama3.2:1b
+    label: local-llama1b
     config:
       temperature: 0
       num_predict: 512

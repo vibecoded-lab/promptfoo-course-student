@@ -7,5 +7,7 @@
   "ollama": "0.40.26",
   "model": "nemotron-3-nano:4b",
   "model_digest": "d94b6dfae26d",
-  "model_size_bytes": 2837597147
+  "model_size_bytes": 2837597147,
+  "second_model": "llama3.2:1b",
+  "second_model_digest": "baf6a787fdff"
 }
