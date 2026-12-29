@@ -32,6 +32,13 @@ jobs:
           code=$?
           test "$code" -eq 100
           node scripts/show-components.mjs reports/ci-threshold.json
+      - name: Deterministic retrieval evaluation (no model; ranking limit exits 100)
+        run: |
+          set +e
+          npx --no-install promptfoo eval -c configs/rag-retrieval.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-retrieval.json
+          test "$?" -eq 0 || exit 1
+          npx --no-install promptfoo eval -c configs/rag-retrieval-adversarial.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-noise.json
+          test "$?" -eq 100
       - run: npm run preflight
 
   lecture-1-4-offline-guard:

@@ -4,7 +4,7 @@ Student repository for the practical course on testing LLM applications with [Pr
 
 This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
 
-> **Status:** Modules 1-3 are available (Lectures 1.1-3.5); Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
+> **Status:** Modules 1-4 are available (Lectures 1.1-4.5); Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
 
 ## Learning objectives (whole course)
 
@@ -101,8 +101,13 @@ The `lecture-1.1-*` tags keep the original root layout; the demo moved to `demos
 | 3.3 Python assertions and oracle checks | `lecture-3.3-start` | `lecture-3.3-end` | `lecture-3.3-solution` | [docs/lecture-3.3.md](docs/lecture-3.3.md) |
 | 3.4 Rubrics, factuality and an explicit judge | `lecture-3.4-start` | `lecture-3.4-end` | `lecture-3.4-solution` | [docs/lecture-3.4.md](docs/lecture-3.4.md) |
 | 3.5 Calibrate judges and interpret thresholds | `lecture-3.5-start` | `lecture-3.5-end` | `lecture-3.5-solution` | [docs/lecture-3.5.md](docs/lecture-3.5.md) |
+| 4.1 Add a real retriever | `lecture-4.1-start` | `lecture-4.1-end` | `lecture-4.1-solution` | [docs/lecture-4.1.md](docs/lecture-4.1.md) |
+| 4.2 Measure retrieval precision and recall | `lecture-4.2-start` | `lecture-4.2-end` | `lecture-4.2-solution` | [docs/lecture-4.2.md](docs/lecture-4.2.md) |
+| 4.3 Grounding, citations and abstention | `lecture-4.3-start` | `lecture-4.3-end` | `lecture-4.3-solution` | [docs/lecture-4.3.md](docs/lecture-4.3.md) |
+| 4.4 Stale, conflicting and irrelevant documents | `lecture-4.4-start` | `lecture-4.4-end` | `lecture-4.4-solution` | [docs/lecture-4.4.md](docs/lecture-4.4.md) |
+| 4.5 Evaluate the RAG app end to end | `lecture-4.5-start` | `lecture-4.5-end` | `lecture-4.5-solution` | [docs/lecture-4.5.md](docs/lecture-4.5.md) |
 
-Module-completion tags: `module-1-complete`, `module-2-complete`, `module-3-complete`. Later modules add their own. Module 2 also needs `ollama pull llama3.2:1b` (about 1.3 GB) from Lecture 2.4. Practice material: [docs/module-2/lab.md](docs/module-2/lab.md), [docs/module-2/quiz.md](docs/module-2/quiz.md), [docs/module-3/lab.md](docs/module-3/lab.md), [docs/module-3/quiz.md](docs/module-3/quiz.md). Module 3 needs Python 3 on your path for Lecture 3.3 (`npm run test:python`).
+Module-completion tags: `module-1-complete`, `module-2-complete`, `module-3-complete`, `module-4-complete`. Later modules add their own. Module 2 also needs `ollama pull llama3.2:1b` (about 1.3 GB) from Lecture 2.4. Practice material: [docs/module-2/lab.md](docs/module-2/lab.md), [docs/module-2/quiz.md](docs/module-2/quiz.md), [docs/module-3/lab.md](docs/module-3/lab.md), [docs/module-3/quiz.md](docs/module-3/quiz.md), [docs/module-4/lab.md](docs/module-4/lab.md), [docs/module-4/quiz.md](docs/module-4/quiz.md). Module 3 needs Python 3 on your path for Lecture 3.3 (`npm run test:python`). Module 4 retrieval lectures (4.1, 4.2, 4.4 retrieval) are deterministic; Lectures 4.3-4.5 live parts need Ollama with `nemotron-3-nano:4b` (from Module 2).
 
 ## Run evaluations
 
