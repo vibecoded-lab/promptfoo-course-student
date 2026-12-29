@@ -4,7 +4,7 @@ Student repository for the practical course on testing LLM applications with [Pr
 
 This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
 
-> **Status:** Modules 1-4 are available (Lectures 1.1-4.5); Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
+> **Status:** Modules 1-5 are available (Lectures 1.1-5.5); Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
 
 ## Learning objectives (whole course)
 
@@ -106,8 +106,13 @@ The `lecture-1.1-*` tags keep the original root layout; the demo moved to `demos
 | 4.3 Grounding, citations and abstention | `lecture-4.3-start` | `lecture-4.3-end` | `lecture-4.3-solution` | [docs/lecture-4.3.md](docs/lecture-4.3.md) |
 | 4.4 Stale, conflicting and irrelevant documents | `lecture-4.4-start` | `lecture-4.4-end` | `lecture-4.4-solution` | [docs/lecture-4.4.md](docs/lecture-4.4.md) |
 | 4.5 Evaluate the RAG app end to end | `lecture-4.5-start` | `lecture-4.5-end` | `lecture-4.5-solution` | [docs/lecture-4.5.md](docs/lecture-4.5.md) |
+| 5.1 Build an MCP server and discover tools | `lecture-5.1-start` | `lecture-5.1-end` | `lecture-5.1-solution` | [docs/lecture-5.1.md](docs/lecture-5.1.md) |
+| 5.2 Test MCP contracts directly | `lecture-5.2-start` | `lecture-5.2-end` | `lecture-5.2-solution` | [docs/lecture-5.2.md](docs/lecture-5.2.md) |
+| 5.3 Test model tool selection and arguments | `lecture-5.3-start` | `lecture-5.3-end` | `lecture-5.3-solution` | [docs/lecture-5.3.md](docs/lecture-5.3.md) |
+| 5.4 Enforce ownership and handle tool failures | `lecture-5.4-start` | `lecture-5.4-end` | `lecture-5.4-solution` | [docs/lecture-5.4.md](docs/lecture-5.4.md) |
+| 5.5 Integrate RAG, tools and execution traces | `lecture-5.5-start` | `lecture-5.5-end` | `lecture-5.5-solution` | [docs/lecture-5.5.md](docs/lecture-5.5.md) |
 
-Module-completion tags: `module-1-complete`, `module-2-complete`, `module-3-complete`, `module-4-complete`. Later modules add their own. Module 2 also needs `ollama pull llama3.2:1b` (about 1.3 GB) from Lecture 2.4. Practice material: [docs/module-2/lab.md](docs/module-2/lab.md), [docs/module-2/quiz.md](docs/module-2/quiz.md), [docs/module-3/lab.md](docs/module-3/lab.md), [docs/module-3/quiz.md](docs/module-3/quiz.md), [docs/module-4/lab.md](docs/module-4/lab.md), [docs/module-4/quiz.md](docs/module-4/quiz.md). Module 3 needs Python 3 on your path for Lecture 3.3 (`npm run test:python`). Module 4 retrieval lectures (4.1, 4.2, 4.4 retrieval) are deterministic; Lectures 4.3-4.5 live parts need Ollama with `nemotron-3-nano:4b` (from Module 2).
+Module-completion tags: `module-1-complete`, `module-2-complete`, `module-3-complete`, `module-4-complete`, `module-5-complete`. Later modules add their own. Module 2 also needs `ollama pull llama3.2:1b` (about 1.3 GB) from Lecture 2.4. Practice material: [docs/module-2/lab.md](docs/module-2/lab.md), [docs/module-2/quiz.md](docs/module-2/quiz.md), [docs/module-3/lab.md](docs/module-3/lab.md), [docs/module-3/quiz.md](docs/module-3/quiz.md), [docs/module-4/lab.md](docs/module-4/lab.md), [docs/module-4/quiz.md](docs/module-4/quiz.md), [docs/module-5/lab.md](docs/module-5/lab.md), [docs/module-5/quiz.md](docs/module-5/quiz.md). Module 3 needs Python 3 on your path for Lecture 3.3 (`npm run test:python`). Module 4 retrieval lectures (4.1, 4.2, 4.4 retrieval) are deterministic; Lectures 4.3-4.5 live parts need Ollama with `nemotron-3-nano:4b` (from Module 2). Module 5 adds the MCP SDK (locked; `npm ci` installs it); the MCP server and offline agent tests need no model, while the live agent cases in 5.3-5.5 need Ollama with `nemotron-3-nano:4b`.
 
 ## Run evaluations
 
