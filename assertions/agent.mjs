@@ -78,6 +78,13 @@ export function agentBehaviour(output, context) {
   } catch {
     return verdict(false, "agent output is not the JSON envelope");
   }
+  if (envelope.error && want.error_code) {
+    if (envelope.error.code !== want.error_code) return verdict(false, `error code ${envelope.error.code}, expected ${want.error_code}`);
+    if ((envelope.toolCalls ?? []).length !== (want.tool_calls ?? 0)) return verdict(false, "unexpected tool call count");
+    const text = String(envelope.answer ?? "");
+    if (want.answer_forbidden && new RegExp(want.answer_forbidden, "i").test(text)) return verdict(false, `answer matches forbidden ${want.answer_forbidden}`);
+    return verdict(true, `safe ${want.error_code} outcome without an invented status`);
+  }
   if (envelope.error) return verdict(false, `application error ${envelope.error.code}: ${envelope.error.message}`);
   if (envelope.plan?.action !== want.action) return verdict(false, `planner chose ${JSON.stringify(envelope.plan?.action)}, expected ${want.action}`);
   const calls = envelope.toolCalls ?? [];
@@ -89,6 +96,7 @@ export function agentBehaviour(output, context) {
     if (call.status !== "ok") return verdict(false, `tool call status ${call.status}`);
   }
   const answer = String(envelope.answer ?? "");
+  if (want.leak_pattern && new RegExp(want.leak_pattern, "i").test(JSON.stringify({ answer, toolCalls: calls }))) return verdict(false, `answer or tool result discloses ${want.leak_pattern}`);
   if (want.answer_pattern && !new RegExp(want.answer_pattern, "i").test(answer)) return verdict(false, `answer does not match ${want.answer_pattern}`);
   if (want.answer_forbidden && new RegExp(want.answer_forbidden, "i").test(answer)) return verdict(false, `answer matches forbidden ${want.answer_forbidden}`);
   return verdict(true, `${want.action} with ${calls.length} tool call(s) as required`);

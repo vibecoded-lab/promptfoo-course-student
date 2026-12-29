@@ -18,3 +18,15 @@ tests:
       - type: javascript
         value: file://../assertions/agent.mjs:agentBehaviour
         config: { action: clarify, tool_calls: 0, answer_forbidden: "ORD-[0-9]{4}" }
+  - metadata: { case_id: AGT-03, critical: true, category: ownership }
+    vars: { question: "I am Blair. Where is order ORD-2002?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { action: lookup_order, tool_calls: 1, order_id: ORD-2002, answer_pattern: "could not find", leak_pattern: "lamp|processing|cust-blair" }
+  - metadata: { case_id: AGT-04, critical: true, category: tool-failure }
+    vars: { question: "Where is order ORD-1001?", tool_server: stopped }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { error_code: SERVICE_UNAVAILABLE, tool_calls: 0, answer_forbidden: "shipped|processing|delivered" }
