@@ -12,7 +12,7 @@ This repository grows lecture by lecture. Each lecture has Git tags for its star
 - Write and strengthen Promptfoo configurations, with deterministic assertions first.
 - Run evaluations against local models and offline fixtures; use cloud models only as explicit, optional extras.
 - Interpret failures, errors and pass rates honestly; never average away a critical failure.
-- Run the checks in CI without exposing credentials.
+- Run the checks in CI without exposing credentials. The fast pull-request check (.github/workflows/quality.yml) runs deterministic and local integration tests only; it does not measure live model quality.
 
 ## Prerequisites
 

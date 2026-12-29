@@ -1,0 +1,43 @@
+name: quality
+# Fast pull-request check. Deterministic and local integration tests only: no model, no cloud key, no secret.
+# It makes no claim about live model quality. Live evaluation is a separate, opt-in workflow (Lecture 7.3).
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  fast-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:python
+      - run: npm run test:integration
+      - name: Fixture oracle (labelled fixture, no model)
+        run: npx --no-install promptfoo eval -c configs/intro-fixed.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-oracle.json
+      - name: Release gate blocks the constructed bad reports (exit 1 expected)
+        run: |
+          mkdir -p reports
+          for f in release-critical-failure release-missing-case; do
+            code=0
+            node scripts/release-gate.mjs fixtures/$f.json --profile live --out reports/ci-gate-$f.json || code=$?
+            test "$code" -eq 1
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: quality-reports
+          path: reports/ci-*.json
+          if-no-files-found: warn
+          retention-days: 7
