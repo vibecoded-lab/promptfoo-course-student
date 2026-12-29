@@ -1,0 +1,65 @@
+name: live-evaluation
+# Manual, bounded live evaluation of a reviewed candidate. NOT part of the pull-request path.
+# Inference runs on THIS runner: Ollama is installed, started and verified here. The instructor's laptop is not reachable from it.
+# No secret is used. A cloud route is intentionally not included in this repository (see README).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-evaluation
+  cancel-in-progress: false
+env:
+  OLLAMA_MODEL: nemotron-3-nano:4b
+jobs:
+  live-release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Ollama (official install script)
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/ollama-install.sh" https://ollama.com/install.sh
+          sh "$RUNNER_TEMP/ollama-install.sh"
+      - name: Start Ollama on this runner
+        run: nohup ollama serve > "$RUNNER_TEMP/ollama-serve.log" 2>&1 &
+      - name: Wait for the service (bounded)
+        run: node scripts/wait-ollama.mjs --service-only --timeout 30
+      - name: Pull the declared model
+        run: ollama pull "$OLLAMA_MODEL"
+      - name: Verify the model is installed (bounded)
+        run: node scripts/wait-ollama.mjs --model "$OLLAMA_MODEL" --timeout 60
+      - name: Record candidate metadata
+        run: |
+          mkdir -p reports
+          printf '{"source_revision":"%s","ref":"%s","model":"%s","ollama":"%s","dataset":"release-v1","run_id":"%s"}\n' \
+            "$GITHUB_SHA" "$GITHUB_REF_NAME" "$OLLAMA_MODEL" "$(ollama --version | tail -1)" "$GITHUB_RUN_ID" > reports/live-metadata.json
+      - name: Live release evaluation (exit 100 means failed assertions and is judged by the gate)
+        run: |
+          code=0
+          npx --no-install promptfoo eval -c configs/release.yaml --no-cache --max-concurrency 1 --no-share -o reports/release.raw.json || code=$?
+          echo "promptfoo exit code: $code"
+          test "$code" -eq 0 -o "$code" -eq 100
+      - name: Normalize
+        run: node scripts/normalize-results.mjs reports/release.raw.json reports/release.normalized.json
+      - name: Release gate (live profile)
+        run: node scripts/release-gate.mjs reports/release.normalized.json --profile live
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-evaluation-reports
+          path: |
+            reports/live-metadata.json
+            reports/release.raw.json
+            reports/release.normalized.json
+          if-no-files-found: warn
+          retention-days: 7

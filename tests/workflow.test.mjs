@@ -36,3 +36,38 @@ test("reports are uploaded even after a failure, from declared paths only", () =
   assert.equal(upload.with.path, "reports/ci-*.json");
   assert.equal(upload.with["retention-days"], 7);
 });
+
+const liveText = readFileSync(new URL("../.github/workflows/live-evaluation.yml", import.meta.url), "utf8");
+const live = load(liveText);
+const liveJob = live.jobs["live-release"];
+const liveSteps = liveJob.steps;
+
+test("the live workflow is manual only, bounded, serialized and secret-free", () => {
+  assert.deepEqual(Object.keys(live.on), ["workflow_dispatch"]);
+  assert.deepEqual(live.permissions, { contents: "read" });
+  assert.equal(live.concurrency.group, "live-evaluation");
+  assert.equal(live.concurrency["cancel-in-progress"], false);
+  assert.ok(liveJob["timeout-minutes"] <= 60);
+  assert.match(liveJob.if, /refs\/heads\/main/, "only the reviewed branch may run live");
+  assert.doesNotMatch(liveText, /secrets\.|pull_request|continue-on-error|API_KEY/i);
+  assert.equal(liveJob.defaults.run.shell, "bash", "explicit bash enables pipefail");
+});
+
+test("Ollama is started and verified on the runner before the evaluation", () => {
+  const index = (needle) => liveSteps.findIndex((s) => (s.run ?? "").includes(needle));
+  const start = index("ollama serve");
+  const ready = index("wait-ollama.mjs --service-only");
+  const pull = index("ollama pull");
+  const verify = index("wait-ollama.mjs --model");
+  const evaluate = index("promptfoo eval");
+  assert.ok(start >= 0 && start < ready && ready < pull && pull < verify && verify < evaluate);
+  assert.doesNotMatch(liveText, /localhost|127\.0\.0\.1/, "no hard-coded laptop or host address in the workflow");
+});
+
+test("only exit 0 and 100 from Promptfoo reach the gate, and the gate decides the job", () => {
+  const evaluation = liveSteps.find((s) => (s.run ?? "").includes("promptfoo eval")).run;
+  assert.match(evaluation, /test "\$code" -eq 0 -o "\$code" -eq 100/);
+  assert.match(liveSteps.find((s) => (s.run ?? "").includes("release-gate.mjs")).run, /--profile live/);
+  const upload = liveSteps.find((s) => String(s.uses).startsWith("actions/upload-artifact"));
+  assert.equal(upload.if, "always()");
+});
