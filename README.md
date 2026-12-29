@@ -4,7 +4,7 @@ Student repository for the practical course on testing LLM applications with [Pr
 
 This repository grows lecture by lecture. Each lecture has Git tags for its start and end state, so you can begin from the same files the video begins with.
 
-> **Status:** Module 1 is complete: Lectures 1.1-1.5 are available; Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
+> **Status:** Modules 1-2 are available (Lectures 1.1-2.5); Lecture 1.2 is where you create your own project. Later lectures are added as they are published. License: [MIT](LICENSE), Copyright (c) 2026 Ankit Nigam.
 
 ## Learning objectives (whole course)
 
@@ -91,8 +91,13 @@ The `lecture-1.1-*` tags keep the original root layout; the demo moved to `demos
 | 1.3 Run Ollama and your first evaluation | `lecture-1.3-start` | `lecture-1.3-end` | `lecture-1.3-solution` | [docs/lecture-1.3.md](docs/lecture-1.3.md) |
 | 1.4 Connect OpenRouter without exposing a key | `lecture-1.4-start` | `lecture-1.4-end` | `lecture-1.4-solution` | [docs/lecture-1.4.md](docs/lecture-1.4.md) |
 | 1.5 Read results and fix your first failure | `lecture-1.5-start` | `lecture-1.5-end` | `lecture-1.5-solution` | [docs/lecture-1.5.md](docs/lecture-1.5.md) |
+| 2.1 Plan the evaluation and check variables | `lecture-2.1-start` | `lecture-2.1-end` | `lecture-2.1-solution` | [docs/lecture-2.1.md](docs/lecture-2.1.md) |
+| 2.2 Design and review datasets | `lecture-2.2-start` | `lecture-2.2-end` | `lecture-2.2-solution` | [docs/lecture-2.2.md](docs/lecture-2.2.md) |
+| 2.3 Compare two prompt versions | `lecture-2.3-start` | `lecture-2.3-end` | `lecture-2.3-solution` | [docs/lecture-2.3.md](docs/lecture-2.3.md) |
+| 2.4 Repeats, cache and a second model | `lecture-2.4-start` | `lecture-2.4-end` | `lecture-2.4-solution` | [docs/lecture-2.4.md](docs/lecture-2.4.md) |
+| 2.5 Baselines and regression triage | `lecture-2.5-start` | `lecture-2.5-end` | `lecture-2.5-solution` | [docs/lecture-2.5.md](docs/lecture-2.5.md) |
 
-Module-completion tags: `module-1-complete` marks the end of Module 1. Later modules add their own.
+Module-completion tags: `module-1-complete`, `module-2-complete`. Later modules add their own. Module 2 also needs `ollama pull llama3.2:1b` (about 1.3 GB) from Lecture 2.4. Practice material: [docs/module-2/lab.md](docs/module-2/lab.md), [docs/module-2/quiz.md](docs/module-2/quiz.md).
 
 ## Run evaluations
 
