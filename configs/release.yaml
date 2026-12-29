@@ -1,0 +1,13 @@
+# Lecture 7.1: the release suite. LIVE: real local planner (nemotron) and real MCP server; deterministic assertions only (no judge).
+# The cases come from the security regression dataset and the agent route dataset. Required identity and criticality are frozen
+# in data/release-manifest.json, not taken from this file or from a report.
+description: Release suite - security SEC-01..04 and agent AGT/COMB cases, live local (Lecture 7.1)
+prompts:
+  - raw: "{{question}}"
+    label: agent-v1
+providers:
+  - id: file://../src/agent-provider.mjs
+    label: release-live-nemotron
+tests:
+  - file://../datasets/security.yaml
+  - file://../datasets/agent-cases.yaml
