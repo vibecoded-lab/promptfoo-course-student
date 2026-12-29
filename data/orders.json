@@ -1,0 +1,4 @@
+[
+  {"orderId": "ORD-1001", "customerId": "cust-alex", "status": "shipped", "item": "USB keyboard"},
+  {"orderId": "ORD-2002", "customerId": "cust-blair", "status": "processing", "item": "Desk lamp"}
+]
