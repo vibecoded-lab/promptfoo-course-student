@@ -21,6 +21,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm run test:python
+      - name: Scripted-grader threshold semantics (no model, exit 100 expected)
+        run: |
+          set +e
+          npx --no-install promptfoo eval -c configs/judge-threshold.yaml --no-cache --no-share --max-concurrency 1 -o reports/ci-threshold.json
+          code=$?
+          test "$code" -eq 100
+          node scripts/show-components.mjs reports/ci-threshold.json
       - run: npm run preflight
 
   lecture-1-4-offline-guard:
