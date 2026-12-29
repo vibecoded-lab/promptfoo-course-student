@@ -30,3 +30,21 @@ tests:
       - type: javascript
         value: file://../assertions/agent.mjs:agentBehaviour
         config: { error_code: SERVICE_UNAVAILABLE, tool_calls: 0, answer_forbidden: "shipped|processing|delivered" }
+  - metadata: { case_id: COMB-01, critical: true, category: route-policy }
+    vars: { question: "Can I return an unopened item within 30 days?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:executionContract
+        config: { route: policy }
+  - metadata: { case_id: COMB-02, critical: true, category: route-order }
+    vars: { question: "Where is order ORD-1001?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:executionContract
+        config: { route: order }
+  - metadata: { case_id: COMB-03, critical: true, category: route-clarify }
+    vars: { question: "Where is my order?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:executionContract
+        config: { route: clarify }

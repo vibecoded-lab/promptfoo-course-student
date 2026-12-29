@@ -1,6 +1,7 @@
 import { createServer as createHttpServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { runRag } from "./app.mjs";
+import { runAgent } from "./agent.mjs";
 import { generate as ollamaGenerate } from "./model.mjs";
 
 export const HOST = "127.0.0.1";
@@ -21,8 +22,8 @@ export function validateChatBody(body) {
 
 // Safe status semantics: a failed dependency is never a successful answer.
 export function statusFor(error) {
-  if (error.code === "MODEL_HTTP_ERROR" || error.code === "MODEL_TIMEOUT" || error.code === "MODEL_UNAVAILABLE") return 503;
-  if (error.code === "INVALID_MODEL_OUTPUT" || error.code === "CONTRACT") return 502;
+  if (error.code === "MODEL_HTTP_ERROR" || error.code === "MODEL_TIMEOUT" || error.code === "MODEL_UNAVAILABLE" || error.code === "SERVICE_UNAVAILABLE") return 503;
+  if (error.code === "INVALID_MODEL_OUTPUT" || error.code === "CONTRACT" || error.code === "INVALID_PLAN") return 502;
   return 500;
 }
 
@@ -45,14 +46,14 @@ async function readBody(req) {
   return { text: Buffer.concat(chunks).toString("utf8") };
 }
 
-export function createServer({ generate = ollamaGenerate } = {}) {
+export function createServer({ generate = ollamaGenerate, agent = runAgent } = {}) {
   return createHttpServer(async (req, res) => {
     try {
       if (req.url === "/health") {
         if (req.method !== "GET") return badRequest(res, "use GET", 405);
         return send(res, 200, { status: "ok" });
       }
-      if (req.url !== "/chat") return badRequest(res, "not found", 404);
+      if (req.url !== "/chat" && req.url !== "/agent") return badRequest(res, "not found", 404);
       if (req.method !== "POST") return badRequest(res, "use POST", 405);
 
       const raw = await readBody(req);
@@ -66,7 +67,9 @@ export function createServer({ generate = ollamaGenerate } = {}) {
       const problem = validateChatBody(body);
       if (problem) return badRequest(res, problem);
 
-      const result = await runRag(body.question.trim(), { k: body.k ?? 2, generate });
+      // /agent runs the same tested orchestration as the evaluation; there is no simplified demo path.
+      const question = body.question.trim();
+      const result = req.url === "/agent" ? await agent(question, { generate }) : await runRag(question, { k: body.k ?? 2, generate });
       const status = result.error ? statusFor(result.error) : 200;
       return send(res, status, result);
     } catch {

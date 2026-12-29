@@ -32,7 +32,7 @@ try {
     process.exit(response.ok ? 0 : 1);
   }
   const question = option("question", "What is the return policy?");
-  const response = await call("/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }) });
+  const response = await call(mode === "agent" ? "/agent" : "/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }) });
   const body = await response.json();
   console.log(`HTTP ${response.status}`);
   if (body.error) console.log(`error: ${body.error.code} - ${body.error.message}`);
@@ -40,6 +40,7 @@ try {
     console.log(`answer: ${body.answer}`);
     console.log(`citations: ${JSON.stringify(body.citations)} abstained: ${body.abstained}`);
   }
+  if (body.toolCalls) console.log(`plan: ${body.plan?.action ?? "none"} tool calls: ${body.toolCalls.length}`);
   if (body.trace) console.log(`trace: ${body.trace.map((t) => `${t.stage}:${t.status}`).join(" > ")}`);
   process.exit(response.ok ? 0 : 1);
 } catch (error) {

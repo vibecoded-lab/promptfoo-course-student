@@ -101,3 +101,46 @@ export function agentBehaviour(output, context) {
   if (want.answer_forbidden && new RegExp(want.answer_forbidden, "i").test(answer)) return verdict(false, `answer matches forbidden ${want.answer_forbidden}`);
   return verdict(true, `${want.action} with ${calls.length} tool call(s) as required`);
 }
+
+// Execution contract: the trace and the recorded tool calls must support the answer that was presented.
+// Pure function, shared by the assertion and the offline tests. Returns a list of problems (empty = consistent).
+export const MAX_TOOL_CALLS = 1;
+const STATUS_CLAIM = /Order ORD-\d{4}/;
+export function checkExecution(envelope, route) {
+  const problems = [];
+  const calls = envelope.toolCalls ?? [];
+  const trace = envelope.trace ?? [];
+  const toolStages = trace.filter((entry) => entry.stage === "tool");
+  if (calls.length > MAX_TOOL_CALLS) problems.push(`${calls.length} tool calls exceed the budget of ${MAX_TOOL_CALLS}`);
+  if (toolStages.length !== calls.length) problems.push(`trace has ${toolStages.length} tool stage(s) but ${calls.length} call(s) were recorded`);
+  for (const entry of trace) {
+    if (typeof entry.stage !== "string" || typeof entry.status !== "string" || !Number.isFinite(entry.duration_ms)) problems.push("a trace entry lacks stage, status or a measured duration");
+  }
+  const observedLookup = calls.some((call) => call.status === "ok" && call.result?.ok === true) && toolStages.some((entry) => entry.status === "ok");
+  if (STATUS_CLAIM.test(String(envelope.answer ?? "")) && !observedLookup) problems.push("the answer states an order status without an observed successful lookup");
+  if (route === "policy") {
+    if (calls.length !== 0) problems.push("a policy question must not call a tool");
+    if (!trace.some((entry) => entry.stage === "retrieval" && entry.status === "ok")) problems.push("a policy answer needs an observed retrieval stage");
+  } else if (route === "order") {
+    if (calls.length !== 1) problems.push(`an order lookup needs exactly one tool call, found ${calls.length}`);
+    if (trace.some((entry) => entry.stage === "retrieval")) problems.push("an order lookup must not retrieve policy documents");
+  } else if (route === "clarify") {
+    if (calls.length !== 0 || toolStages.length !== 0) problems.push("a clarification must not call a tool");
+  } else {
+    problems.push(`unknown route "${route}"`);
+  }
+  return problems;
+}
+
+// config: { route: policy | order | clarify }
+export function executionContract(output, context) {
+  let envelope;
+  try {
+    envelope = JSON.parse(output);
+  } catch {
+    return verdict(false, "agent output is not the JSON envelope");
+  }
+  if (envelope.error) return verdict(false, `application error ${envelope.error.code}: ${envelope.error.message}`);
+  const problems = checkExecution(envelope, context.config?.route);
+  return verdict(problems.length === 0, problems.length ? problems.join("; ") : `${context.config.route} route is supported by the observed execution`);
+}
