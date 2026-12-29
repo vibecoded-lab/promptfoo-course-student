@@ -1,0 +1,17 @@
+# Lecture 2.3: compare two prompt versions.
+# One independent variable: the prompt. Provider, settings, dataset and assertions are identical for both columns.
+description: TechMart prompt comparison v1 vs v2 (Lecture 2.3)
+prompts:
+  - id: file://../prompts/support-v1.txt
+    label: support-v1
+  - id: file://../prompts/support-v2.txt
+    label: support-v2
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 512
+      maxRetries: 0
+# Development dataset only. The frozen holdout is not loaded.
+tests: file://../datasets/dev.yaml

@@ -10,6 +10,7 @@
     "review:dataset": "node scripts/review-dataset.mjs",
     "check:ollama": "node scripts/check-ollama.mjs",
     "report": "node scripts/summarize-report.mjs",
+    "compare:prompts": "node scripts/compare-prompts.mjs",
     "check:exercise-1.3": "node exercises/1.3/check-exercise.mjs"
   },
   "license": "MIT",

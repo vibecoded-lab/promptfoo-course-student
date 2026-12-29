@@ -3,7 +3,7 @@
 // Limit: handles plain {{name}} references (optionally with filters such as {{ name | trim }}),
 // not full Nunjucks logic such as loops or conditionals.
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { load } from "js-yaml";
 
@@ -70,7 +70,7 @@ export function resolveFileRefs(config, baseDir) {
 export function main(argv) {
   const i = argv.indexOf("--config");
   const file = i >= 0 ? argv[i + 1] : "promptfooconfig.yaml";
-  const config = resolveFileRefs(load(readFileSync(resolve(file), "utf8")), process.cwd());
+  const config = resolveFileRefs(load(readFileSync(resolve(file), "utf8")), dirname(resolve(file)));
   const { problems, checked } = checkConfig(config);
   const missing = problems.filter((p) => p.kind !== "unused");
   for (const p of problems) {
