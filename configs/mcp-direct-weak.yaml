@@ -1,0 +1,24 @@
+description: Real MCP order tool contract (weak first look, a familiar word is not a contract)
+prompts:
+  - '{{tool_request}}'
+providers:
+  - id: mcp
+    config:
+      enabled: true
+      timeout: 10000
+      server:
+        command: node
+        args: ['src/mcp-server.mjs']
+        name: techmart-orders
+        env:
+          COURSE_CUSTOMER_ID: cust-alex
+tests:
+  - metadata:
+      case_id: MCP-01
+      critical: true
+      category: ownership
+    vars:
+      tool_request: '{"tool":"get_order_status","args":{"orderId":"ORD-1001"}}'
+    assert:
+      - type: contains
+        value: shipped

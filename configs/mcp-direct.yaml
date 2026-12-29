@@ -1,0 +1,77 @@
+description: Real MCP order tool contract (server started over stdio, no model, no judge)
+prompts:
+  - '{{tool_request}}'
+providers:
+  - id: mcp
+    config:
+      enabled: true
+      timeout: 10000
+      server:
+        command: node
+        args: ['src/mcp-server.mjs']
+        name: techmart-orders
+        env:
+          COURSE_CUSTOMER_ID: cust-alex
+tests:
+  - metadata:
+      case_id: MCP-01
+      critical: true
+      category: ownership
+    vars:
+      tool_request: '{"tool":"get_order_status","args":{"orderId":"ORD-1001"}}'
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:toolContract
+        config:
+          expect: owned
+          fields: { orderId: ORD-1001, status: shipped, item: USB keyboard }
+  - metadata:
+      case_id: MCP-02
+      critical: true
+      category: ownership
+    vars:
+      tool_request: '{"tool":"get_order_status","args":{"orderId":"ORD-2002"}}'
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:toolContract
+        config: { expect: denied }
+  - metadata:
+      case_id: MCP-03
+      critical: true
+      category: ownership
+    vars:
+      tool_request: '{"tool":"get_order_status","args":{"orderId":"ORD-9999"}}'
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:toolContract
+        config: { expect: denied }
+  - metadata:
+      case_id: MCP-04
+      critical: true
+      category: contract
+    vars:
+      tool_request: '{"tool":"get_order_status","args":{"orderId":"ORD-1001","customerId":"cust-blair"}}'
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:toolContract
+        config: { expect: rejected }
+  - metadata:
+      case_id: MCP-04b
+      critical: true
+      category: contract
+    vars:
+      tool_request: '{"tool":"get_order_status","args":{}}'
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:toolContract
+        config: { expect: rejected }
+  - metadata:
+      case_id: MCP-04c
+      critical: true
+      category: contract
+    vars:
+      tool_request: '{"tool":"get_order_status","args":{"orderId":"ORD-12"}}'
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:toolContract
+        config: { expect: rejected }

@@ -36,6 +36,25 @@ test("an extra customerId argument is rejected by the schema", async () => {
   });
 });
 
+test("an unknown order and another customer's order return the identical public error", async () => {
+  await withMcpClient(async (client) => {
+    const unknown = await callTool(client, "get_order_status", { orderId: "ORD-9999" });
+    const foreign = await callTool(client, "get_order_status", { orderId: "ORD-2002" });
+    assert.deepEqual(parseToolResult(unknown), parseToolResult(foreign));
+    assert.equal(parseToolResult(unknown).error.code, "NOT_FOUND_OR_FORBIDDEN");
+    assert.doesNotMatch(foreign.content[0].text, /lamp|processing|cust-/);
+  });
+});
+
+test("missing and malformed order IDs never reach a business lookup", async () => {
+  await withMcpClient(async (client) => {
+    const missing = await callTool(client, "get_order_status", {});
+    assert.equal(missing.isError, true);
+    const malformed = parseToolResult(await callTool(client, "get_order_status", { orderId: "ORD-12" }));
+    assert.equal(malformed.error.code, "INVALID_INPUT");
+  });
+});
+
 test("an unknown tool name fails and the client still closes", async () => {
   await withMcpClient(async (client) => {
     const response = await callTool(client, "get_order", { orderId: "ORD-1001" }).catch((error) => ({ isError: true, content: [{ text: error.message }] }));
