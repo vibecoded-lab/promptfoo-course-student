@@ -50,16 +50,27 @@ jobs:
           echo "promptfoo exit code: $code"
           test "$code" -eq 0 -o "$code" -eq 100
       - name: Normalize
-        run: node scripts/normalize-results.mjs reports/release.raw.json reports/release.normalized.json
+        run: node scripts/normalize-results.mjs reports/release.raw.json reports/release.normalized.json --source "$GITHUB_SHA"
+      - name: Candidate provenance (fails if source revision or model is unknown)
+        run: |
+          node scripts/build-provenance.mjs reports/release.normalized.json reports/provenance.json --require-identity \
+            --source "$GITHUB_SHA" --model "$OLLAMA_MODEL" --ref "$GITHUB_REF_NAME" --ci-run-id "$GITHUB_RUN_ID" --ci-attempt "$GITHUB_RUN_ATTEMPT" \
+            --cache none --concurrency 1 --temperature 0
       - name: Release gate (live profile)
-        run: node scripts/release-gate.mjs reports/release.normalized.json --profile live
+        run: node scripts/release-gate.mjs reports/release.normalized.json --profile live --out reports/release.decision.json
+      - name: Triage table for failing rows (diagnostic only, the gate decides)
+        if: always() && hashFiles('reports/release.normalized.json') != ''
+        run: node scripts/classify-failures.mjs reports/release.normalized.json | tee reports/triage.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: live-evaluation-reports
+          name: live-evaluation-${{ github.run_id }}-attempt-${{ github.run_attempt }}
           path: |
             reports/live-metadata.json
+            reports/provenance.json
             reports/release.raw.json
             reports/release.normalized.json
+            reports/release.decision.json
+            reports/triage.txt
           if-no-files-found: warn
           retention-days: 7

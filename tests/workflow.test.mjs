@@ -71,3 +71,25 @@ test("only exit 0 and 100 from Promptfoo reach the gate, and the gate decides th
   const upload = liveSteps.find((s) => String(s.uses).startsWith("actions/upload-artifact"));
   assert.equal(upload.if, "always()");
 });
+
+test("both workflows publish named files with a run-identified artifact name, never a directory or the workspace", () => {
+  for (const [wf, list] of [[workflow, steps], [live, liveSteps]]) {
+    const upload = list.find((s) => String(s.uses).startsWith("actions/upload-artifact"));
+    assert.match(upload.with.name, /github\.run_id/);
+    assert.match(upload.with.name, /github\.run_attempt/);
+    assert.equal(upload.with["retention-days"], 7);
+    for (const line of String(upload.with.path).split("\n").map((l) => l.trim()).filter(Boolean)) {
+      assert.match(line, /^reports\/[\w.*-]+\.(json|txt)$/, `allowlisted file only: ${line}`);
+    }
+    assert.ok(wf);
+  }
+});
+
+test("the live workflow records the source revision and refuses unknown identity", () => {
+  const normalize = liveSteps.find((s) => (s.run ?? "").includes("normalize-results.mjs")).run;
+  assert.match(normalize, /--source "\$GITHUB_SHA"/);
+  const provenance = liveSteps.find((s) => (s.run ?? "").includes("build-provenance.mjs")).run;
+  assert.match(provenance, /--require-identity/);
+  const triage = liveSteps.find((s) => (s.run ?? "").includes("classify-failures.mjs"));
+  assert.match(triage.if, /always\(\)/);
+});
