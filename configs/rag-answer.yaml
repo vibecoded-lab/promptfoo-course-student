@@ -1,0 +1,23 @@
+# Lecture 4.3: the live RAG application. Target: local nemotron through src/app.mjs. Judge: explicit local nemotron.
+description: RAG answer grounding - live local model (Lecture 4.3)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/app-provider.mjs
+    label: rag-app-live-nemotron
+defaultTest:
+  options:
+    provider:
+      id: ollama:chat:nemotron-3-nano:4b
+      config:
+        temperature: 0
+        num_predict: 512
+        think: false
+  assert:
+    - type: javascript
+      value: file://../assertions/grounding.mjs
+    - type: llm-rubric
+      threshold: 0.8
+      transform: file://../assertions/evidence-view.mjs
+      value: "The ANSWER makes only claims that the EVIDENCE supports. Fail it if it promises a refund or replacement, or states a number of days that the EVIDENCE does not contain. An abstention with no EVIDENCE and a statement of insufficient information is correct."
+tests: file://../datasets/rag-answer-cases.yaml

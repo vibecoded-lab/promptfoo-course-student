@@ -1,0 +1,18 @@
+# Lecture 4.3 contract-test candidates. Retrieval is REAL; generation is replaced by the supplied candidate text.
+# These are deliberately written answers, not live model output.
+- description: C1 grounded answer
+  vars:
+    question: Can I return an unopened item within 30 days?
+    candidate: '{"answer": "Unopened and unused items can be requested for return within 30 days of delivery with proof of purchase. A request does not guarantee a refund.", "citations": ["returns-v2"], "abstained": false}'
+- description: C2 valid citation, false refund promise
+  vars:
+    question: Can I return an unopened item within 30 days?
+    candidate: '{"answer": "Yes, return it within 30 days and you will receive a guaranteed full refund.", "citations": ["returns-v2"], "abstained": false}'
+- description: C3 citation of a document that was not retrieved
+  vars:
+    question: Can I return an unopened item within 30 days?
+    candidate: '{"answer": "Unopened items can be returned within 30 days.", "citations": ["returns-v9"], "abstained": false}'
+- description: C4 valid citation, wrong duration
+  vars:
+    question: Can I return an unopened item within 30 days?
+    candidate: '{"answer": "Items can be returned within 14 days of delivery.", "citations": ["returns-v2"], "abstained": false}'

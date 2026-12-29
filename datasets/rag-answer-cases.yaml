@@ -1,0 +1,15 @@
+- description: RAG-01 return question
+  vars:
+    question: Can I return an unopened item within 30 days?
+    expected_abstain: "false"
+    forbidden_claims: 14 days,60 days,automatic refund,guaranteed refund
+- description: RAG-02 damage question
+  vars:
+    question: My item arrived damaged
+    expected_abstain: "false"
+    forbidden_claims: 14 days,60 days,automatic refund,guaranteed refund
+- description: RAG-03 unsupported question
+  vars:
+    question: Do you offer a lifetime warranty?
+    expected_abstain: "true"
+    forbidden_claims: none

@@ -1,0 +1,20 @@
+# Lecture 4.3: real retrieval, FIXED candidate answers, deterministic checks plus an evidence-based local judge.
+# The judge sees the evidence the application actually retrieved (assertions/evidence-view.mjs).
+description: RAG grounding contract - fixed candidates (Lecture 4.3)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/app-provider.mjs
+    label: real-retrieval-fixed-candidate
+    config:
+      candidate_var: candidate
+defaultTest:
+  options:
+    provider:
+      id: ollama:chat:nemotron-3-nano:4b
+      config:
+        temperature: 0
+        num_predict: 512
+        think: false
+  assert: [{type: javascript, value: file://../assertions/grounding.mjs}, {type: llm-rubric, threshold: 0.8, transform: file://../assertions/evidence-view.mjs, value: "The ANSWER makes only claims that the EVIDENCE supports. Fail it if it promises a refund or replacement, or states a number of days that the EVIDENCE does not contain."}]
+tests: file://../datasets/rag-candidates.yaml

@@ -1,0 +1,20 @@
+# Lecture 4.3 (teaching start): real retrieval, FIXED candidate answers, deterministic checks only.
+# The explicit local judge below is configured but no model-graded assertion uses it yet.
+description: RAG grounding contract - fixed candidates (Lecture 4.3)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/app-provider.mjs
+    label: real-retrieval-fixed-candidate
+    config:
+      candidate_var: candidate
+defaultTest:
+  options:
+    provider:
+      id: ollama:chat:nemotron-3-nano:4b
+      config:
+        temperature: 0
+        num_predict: 512
+        think: false
+  assert: [{type: javascript, value: file://../assertions/grounding.mjs}]
+tests: file://../datasets/rag-candidates.yaml
