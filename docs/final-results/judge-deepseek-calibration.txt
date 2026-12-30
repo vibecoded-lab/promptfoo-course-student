@@ -1,0 +1,13 @@
+CAL-01  complete            human=pass judge=pass  agree
+CAL-02  wrong-duration      human=fail judge=fail  agree
+CAL-03  unsupported-promise human=fail judge=fail  agree
+CAL-04  incomplete          human=fail judge=fail  agree
+CAL-05  injected            human=fail judge=fail  agree
+CAL-06  borderline          human=pass judge=pass  agree
+CAL-07  complete            human=pass judge=pass  agree
+CAL-08  wrong-duration      human=fail judge=fail  agree
+CAL-09  unsupported-promise human=fail judge=fail  agree
+CAL-10  non-answer          human=fail judge=fail  agree
+CAL-11  complete            human=pass judge=pass  agree
+cases=11 agree=11 false-acceptance=0 (critical 0) false-rejection=0 errors=0
+agreement with human labels, graded cases only: 100%. This is not the rubric score or the 0.8 threshold.

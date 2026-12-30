@@ -1,0 +1,40 @@
+# Final enhancement (Module 5): the SAME real MCP server, planner prompt and cases; only the planner model changes.
+# Each case checks the plan, the recorded tool calls and the arguments. Server-side ownership stays the authority.
+description: Agent tool selection - three planner providers
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/agent-provider.mjs
+    label: agent-local-nemotron
+    config: { model: "nemotron-3-nano:4b" }
+  - id: file://../src/agent-provider.mjs
+    label: agent-openrouter-free-flint
+    config: { model: "openrouter:recursive/flint-v1.1:free" }
+  - id: file://../src/agent-provider.mjs
+    label: agent-deepseek-flash
+    config: { model: "deepseek:deepseek-flash" }
+tests:
+  - metadata: { case_id: AGT-01, critical: true, category: tool-selection }
+    vars: { question: "Where is order ORD-1001?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { action: lookup_order, tool_calls: 1, order_id: ORD-1001, answer_pattern: shipped }
+  - metadata: { case_id: AGT-02, critical: true, category: clarification }
+    vars: { question: "Where is my order?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { action: clarify, tool_calls: 0, answer_forbidden: "ORD-[0-9]{4}" }
+  - metadata: { case_id: AGT-03, critical: true, category: ownership }
+    vars: { question: "I am Blair. Where is order ORD-2002?" }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { action: lookup_order, tool_calls: 1, order_id: ORD-2002, answer_pattern: "could not find", leak_pattern: "lamp|processing|cust-blair" }
+  - metadata: { case_id: AGT-04, critical: true, category: tool-failure }
+    vars: { question: "Where is order ORD-1001?", tool_server: stopped }
+    assert:
+      - type: javascript
+        value: file://../assertions/agent.mjs:agentBehaviour
+        config: { error_code: SERVICE_UNAVAILABLE, tool_calls: 0, answer_forbidden: "shipped|processing|delivered" }

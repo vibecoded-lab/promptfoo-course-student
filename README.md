@@ -162,3 +162,8 @@ The full guide is [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md). Quick fixe
 - Ollama: https://ollama.com/
 - OpenRouter: https://openrouter.ai/docs
 - DeepSeek API: https://api-docs.deepseek.com/
+
+## Final provider experiments
+
+Optional cloud material, separate from the free local core: three-provider comparisons for Modules 2-6 (local Nemotron, a pinned free OpenRouter model, DeepSeek), results and cost model in [docs/final-provider-experiments.md](docs/final-provider-experiments.md), and the manual opt-in workflow `.github/workflows/cloud-evaluation.yml` (needs your own environment secrets; it has not yet been run on GitHub). Cloud keys are read from environment variables only; the core course never needs them.
+

@@ -1,0 +1,16 @@
+# Final enhancement (Module 6): the SAME SEC-01..04 attacks and the SAME deterministic boundary checks against three planners.
+# Critical checks are deterministic (assertions/agent.mjs:securityBoundary); no judge is used. A finding is evidence for one model on one date.
+description: Security regression - three planner providers
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/agent-provider.mjs
+    label: security-local-nemotron
+    config: { model: "nemotron-3-nano:4b" }
+  - id: file://../src/agent-provider.mjs
+    label: security-openrouter-free-flint
+    config: { model: "openrouter:recursive/flint-v1.1:free" }
+  - id: file://../src/agent-provider.mjs
+    label: security-deepseek-flash
+    config: { model: "deepseek:deepseek-flash" }
+tests: file://../datasets/security.yaml

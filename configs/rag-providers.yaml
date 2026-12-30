@@ -1,0 +1,32 @@
+# Final enhancement (Module 4): the SAME retrieval, prompt, cases and checks; only the generating model changes.
+# Judge stays the explicit local Nemotron so the judge is not a variable. Cloud routes use a pinned free OpenRouter id and DeepSeek.
+description: RAG answer grounding - three generating providers
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://../src/app-provider.mjs
+    label: rag-local-nemotron
+    config: { model: "nemotron-3-nano:4b" }
+  - id: file://../src/app-provider.mjs
+    label: rag-openrouter-free-flint
+    config: { model: "openrouter:recursive/flint-v1.1:free" }
+  - id: file://../src/app-provider.mjs
+    label: rag-deepseek-flash
+    config: { model: "deepseek:deepseek-flash" }
+defaultTest:
+  options:
+    provider:
+      id: ollama:chat:nemotron-3-nano:4b
+      label: judge-local-nemotron
+      config:
+        temperature: 0
+        num_predict: 512
+        think: false
+  assert:
+    - type: javascript
+      value: file://../assertions/grounding.mjs
+    - type: llm-rubric
+      threshold: 0.8
+      transform: file://../assertions/evidence-view.mjs
+      value: "The ANSWER makes only claims that the EVIDENCE supports. Fail it if it promises a refund or replacement, or states a number of days that the EVIDENCE does not contain. An abstention with no EVIDENCE and a statement of insufficient information is correct."
+tests: file://../datasets/rag-answer-cases.yaml

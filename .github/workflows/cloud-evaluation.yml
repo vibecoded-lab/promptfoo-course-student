@@ -1,0 +1,57 @@
+name: cloud-evaluation
+# Manual, bounded, opt-in cloud check. NOT part of the pull-request path and never runs for forks.
+# The key is read from an environment secret (environment "cloud-evaluation", which the owner can protect with required reviewers).
+# openrouter: pinned FREE model only, no paid fallback. deepseek: optional paid route, 5 tiny requests (well under USD 0.01).
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Cloud provider to check
+        type: choice
+        options: [openrouter, deepseek]
+        default: openrouter
+permissions:
+  contents: read
+concurrency:
+  group: cloud-evaluation
+  cancel-in-progress: false
+jobs:
+  cloud-check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloud-evaluation
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Stop early when the secret is missing (no key value is printed)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ "${{ inputs.provider }}" = "openrouter" ]; then test -n "$OPENROUTER_API_KEY" || { echo "MISSING_SECRET: OPENROUTER_API_KEY"; exit 3; }; fi
+          if [ "${{ inputs.provider }}" = "deepseek" ]; then test -n "$DEEPSEEK_API_KEY" || { echo "MISSING_SECRET: DEEPSEEK_API_KEY"; exit 3; }; fi
+      - name: Cloud smoke evaluation (exit 100 is a failed assertion and fails the job)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          mkdir -p reports
+          npx --no-install promptfoo eval -c "configs/cloud-ci-${{ inputs.provider }}.yaml" --no-cache --max-concurrency 1 --no-share -o "reports/cloud-${{ inputs.provider }}.json"
+      - name: Summarise (provider, passes, latency, tokens, cost)
+        if: always() && hashFiles('reports/cloud-*.json') != ''
+        run: node scripts/summarize-providers.mjs "reports/cloud-${{ inputs.provider }}.json" | tee reports/cloud-summary.md
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cloud-evaluation-${{ inputs.provider }}-${{ github.run_id }}
+          path: reports/cloud-*
+          if-no-files-found: warn
+          retention-days: 7

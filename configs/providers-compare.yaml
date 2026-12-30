@@ -1,0 +1,31 @@
+# Final enhancement (Module 2): one prompt, one dataset, three providers. Only the provider differs.
+# Local Nemotron is the free baseline; the OpenRouter model is a pinned FREE id (never a paid fallback);
+# DeepSeek is an optional paid provider with a small, bounded spend. Keys come from the environment only.
+description: TechMart provider comparison - local vs free cloud vs DeepSeek
+prompts:
+  - id: file://../prompts/support-v2.txt
+    label: support-v2
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 512
+      showThinking: false
+      maxRetries: 0
+  - id: openrouter:recursive/flint-v1.1:free
+    label: openrouter-free-flint
+    config:
+      temperature: 0
+      max_tokens: 512
+      showThinking: false
+      maxRetries: 0
+  - id: deepseek:deepseek-flash
+    label: deepseek-flash
+    config:
+      temperature: 0
+      max_tokens: 512
+      showThinking: false
+      maxRetries: 0
+# The same development dataset and the same deterministic assertions for every provider.
+tests: file://../datasets/dev.yaml
