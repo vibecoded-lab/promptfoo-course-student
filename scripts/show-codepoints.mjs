@@ -14,7 +14,9 @@ if (!row) {
   process.exit(2);
 }
 const output = String(row.response?.output ?? "");
+const usage = row.response?.tokenUsage;
 console.log(`provider: ${label}  case: ${caseId}  passed: ${row.success}`);
+if (usage) console.log(`tokens: prompt ${usage.prompt}, completion ${usage.completion}`);
 console.log(`output (${output.length} chars): ${JSON.stringify(output)}`);
 const odd = [...output].map((c, i) => ({ c, i, cp: c.codePointAt(0) })).filter((x) => x.cp > 127);
 if (output.trim() === "") console.log("EMPTY OUTPUT: the provider returned no text.");
