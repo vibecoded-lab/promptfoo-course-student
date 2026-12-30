@@ -47,6 +47,7 @@ Use `npm ci` (not `npm install`) so you get exactly the locked versions. Keep th
 |---|---|
 | Zero-cost lab setup (Node, Promptfoo, Ollama, first runs) | [docs/SETUP.md](docs/SETUP.md) |
 | Optional OpenRouter route and DeepSeek notes | [docs/OPTIONAL_PROVIDERS.md](docs/OPTIONAL_PROVIDERS.md) |
+| Provider selection, switching and costs | [docs/PROVIDERS.md](docs/PROVIDERS.md) |
 | Provider add-on segments (2.4, 3.5, 4.3, 5.3, 6.4) | [docs/PROVIDER_ADDONS.md](docs/PROVIDER_ADDONS.md) |
 | Troubleshooting guide | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
 | Module 1 practical lab and answer outline | [docs/module-1/lab.md](docs/module-1/lab.md), [docs/module-1/lab-solution.md](docs/module-1/lab-solution.md) |
