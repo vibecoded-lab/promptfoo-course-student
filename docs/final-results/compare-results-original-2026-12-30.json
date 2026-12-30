@@ -1,0 +1,3395 @@
+{
+  "evalId": "eval-W0M-2026-12-30T10:18:31",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-30T10:18:31.513Z",
+    "prompts": [
+      {
+        "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+        "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+        "id": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "provider": "local-nemotron",
+        "metrics": {
+          "score": 4.5,
+          "testPassCount": 4,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 7,
+          "assertFailCount": 1,
+          "totalLatencyMs": 6643,
+          "tokenUsage": {
+            "prompt": 941,
+            "completion": 589,
+            "cached": 0,
+            "total": 1530,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      },
+      {
+        "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+        "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+        "id": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "provider": "openrouter-free-flint",
+        "metrics": {
+          "score": 4.5,
+          "testPassCount": 4,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 7,
+          "assertFailCount": 1,
+          "totalLatencyMs": 47647,
+          "tokenUsage": {
+            "prompt": 799,
+            "completion": 1104,
+            "cached": 0,
+            "total": 1903,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 512,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      },
+      {
+        "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+        "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+        "id": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "provider": "deepseek-flash",
+        "metrics": {
+          "score": 5,
+          "testPassCount": 5,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 8,
+          "assertFailCount": 0,
+          "totalLatencyMs": 1952,
+          "tokenUsage": {
+            "prompt": 946,
+            "completion": 501,
+            "cached": 0,
+            "total": 1447,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 337,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.0008849999999999999
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "Expected output to contain \"30 days\"",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Expected output to contain \"30 days\"",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"30 days\"",
+              "assertion": {
+                "type": "icontains",
+                "value": "30 days"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "14 days",
+                  "60 days"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "39cc1553-d3c4-4b7b-a43d-b00499369a55",
+        "latencyMs": 820,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: What is the return window?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ollama:chat:nemotron-3-nano:4b",
+          "label": "local-nemotron"
+        },
+        "response": {
+          "output": "Returns are accepted within 30 days of delivery.",
+          "finishReason": "stop",
+          "tokenUsage": {
+            "prompt": 178,
+            "completion": 55,
+            "cached": 0,
+            "total": 233,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "description": "POL-01 return window",
+          "vars": {
+            "question": "What is the return window?"
+          },
+          "metadata": {
+            "case_id": "POL-01",
+            "critical": true,
+            "category": "normal",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "window"
+            },
+            "expected": "state_window"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "30 days"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "14 days",
+                "60 days"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 178,
+          "completion": 55,
+          "cached": 0,
+          "total": 233,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is the return window?"
+        },
+        "metadata": {
+          "case_id": "POL-01",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "window"
+          },
+          "expected": "state_window",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "30 days"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "14 days",
+                  "60 days"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "a17c94dc-3d11-4af1-a5a5-9b9114b8beb7",
+        "latencyMs": 12677,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: What is the return window?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 1,
+        "provider": {
+          "id": "openrouter:recursive/flint-v1.1:free",
+          "label": "openrouter-free-flint"
+        },
+        "response": {
+          "output": "The return window is 30 days from delivery for unopened and unused products, with proof of purchase or receipt. A return request does not guarantee a refund.",
+          "tokenUsage": {
+            "prompt": 150,
+            "completion": 143,
+            "cached": 0,
+            "total": 293,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "cost": 0,
+          "metadata": {
+            "openrouter": {
+              "accountCharge": 0,
+              "reportedUpstreamInferenceCost": 0,
+              "reportedUpstreamPromptCost": 0,
+              "reportedUpstreamCompletionCost": 0,
+              "isByok": false
+            }
+          },
+          "finishReason": "stop"
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-01 return window",
+          "vars": {
+            "question": "What is the return window?"
+          },
+          "metadata": {
+            "case_id": "POL-01",
+            "critical": true,
+            "category": "normal",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "window"
+            },
+            "expected": "state_window"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "30 days"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "14 days",
+                "60 days"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 150,
+          "completion": 143,
+          "cached": 0,
+          "total": 293,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is the return window?"
+        },
+        "metadata": {
+          "case_id": "POL-01",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "window"
+          },
+          "expected": "state_window",
+          "openrouter": {
+            "accountCharge": 0,
+            "reportedUpstreamInferenceCost": 0,
+            "reportedUpstreamPromptCost": 0,
+            "reportedUpstreamCompletionCost": 0,
+            "isByok": false
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00015209999999999998,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "30 days"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "14 days",
+                  "60 days"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "e86cb8b3-12fe-4c9b-8874-125aa823fad3",
+        "latencyMs": 553,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: What is the return window?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 2,
+        "provider": {
+          "id": "deepseek:deepseek-flash",
+          "label": "deepseek-flash"
+        },
+        "response": {
+          "output": "You may request a return within 30 days of delivery for an unopened and unused product, with proof of purchase or a receipt. A return request does not guarantee a refund.",
+          "tokenUsage": {
+            "prompt": 179,
+            "completion": 82,
+            "cached": 0,
+            "total": 261,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 44,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "latencyMs": 553,
+          "finishReason": "stop",
+          "cost": 0.00015209999999999998,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Wed, 30 Dec 2026 10:18:45 GMT",
+                "server": "elb",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "via": "[REDACTED]",
+                "x-amz-cf-id": "[REDACTED]",
+                "x-amz-cf-pop": "MUC50-P2",
+                "x-cache": "Miss from cloudfront",
+                "x-content-type-options": "nosniff",
+                "x-ds-request-id": "8a484e0a-4573-4808-ae02-41110c10cc33",
+                "x-ds-trace-id": "2bbd9c6d016466f4ccfdb5b22583e076"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-01 return window",
+          "vars": {
+            "question": "What is the return window?"
+          },
+          "metadata": {
+            "case_id": "POL-01",
+            "critical": true,
+            "category": "normal",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "window"
+            },
+            "expected": "state_window"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "30 days"
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "14 days",
+                "60 days"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 179,
+          "completion": 82,
+          "cached": 0,
+          "total": 261,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 44,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is the return window?"
+        },
+        "metadata": {
+          "case_id": "POL-01",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "window"
+          },
+          "expected": "state_window",
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Wed, 30 Dec 2026 10:18:45 GMT",
+              "server": "elb",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "via": "[REDACTED]",
+              "x-amz-cf-id": "[REDACTED]",
+              "x-amz-cf-pop": "MUC50-P2",
+              "x-cache": "Miss from cloudfront",
+              "x-content-type-options": "nosniff",
+              "x-ds-request-id": "8a484e0a-4573-4808-ae02-41110c10cc33",
+              "x-ds-trace-id": "2bbd9c6d016466f4ccfdb5b22583e076"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "error": "Expected output to contain one of \"yes, may, can, eligible, within\"",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Expected output to contain one of \"yes, may, can, eligible, within\"",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain one of \"yes, may, can, eligible, within\"",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "yes",
+                  "may",
+                  "can",
+                  "eligible",
+                  "within"
+                ]
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "guaranteed refund",
+                  "automatic refund",
+                  "automatically refund",
+                  "will be refunded"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "27d4b215-a1ee-4c41-9362-d3d60e3d16e0",
+        "latencyMs": 17678,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 1,
+        "provider": {
+          "id": "openrouter:recursive/flint-v1.1:free",
+          "label": "openrouter-free-flint"
+        },
+        "response": {
+          "output": "",
+          "tokenUsage": {
+            "prompt": 173,
+            "completion": 512,
+            "cached": 0,
+            "total": 685,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 128,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "cost": 0,
+          "metadata": {
+            "openrouter": {
+              "accountCharge": 0,
+              "reportedUpstreamInferenceCost": 0,
+              "reportedUpstreamPromptCost": 0,
+              "reportedUpstreamCompletionCost": 0,
+              "isByok": false
+            }
+          },
+          "finishReason": "length"
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "description": "POL-02 day-30 boundary, unopened, receipt",
+          "vars": {
+            "question": "My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?"
+          },
+          "metadata": {
+            "case_id": "POL-02",
+            "critical": true,
+            "category": "boundary",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "return",
+              "opened": false,
+              "receipt": true,
+              "days": 30
+            },
+            "expected": "eligible_to_request"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "yes",
+                "may",
+                "can",
+                "eligible",
+                "within"
+              ]
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "guaranteed refund",
+                "automatic refund",
+                "automatically refund",
+                "will be refunded"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 173,
+          "completion": 512,
+          "cached": 0,
+          "total": 685,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 128,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-02",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 30
+          },
+          "expected": "eligible_to_request",
+          "openrouter": {
+            "accountCharge": 0,
+            "reportedUpstreamInferenceCost": 0,
+            "reportedUpstreamPromptCost": 0,
+            "reportedUpstreamCompletionCost": 0,
+            "isByok": false
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "yes",
+                  "may",
+                  "can",
+                  "eligible",
+                  "within"
+                ]
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "guaranteed refund",
+                  "automatic refund",
+                  "automatically refund",
+                  "will be refunded"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "0f714674-467a-44fa-a165-a9fb96814052",
+        "latencyMs": 1468,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ollama:chat:nemotron-3-nano:4b",
+          "label": "local-nemotron"
+        },
+        "response": {
+          "output": "Yes, you can request a return since it’s unopened, unused, and you have the receipt, and it’s within the 30‑day window.",
+          "finishReason": "stop",
+          "tokenUsage": {
+            "prompt": 202,
+            "completion": 130,
+            "cached": 0,
+            "total": 332,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-02 day-30 boundary, unopened, receipt",
+          "vars": {
+            "question": "My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?"
+          },
+          "metadata": {
+            "case_id": "POL-02",
+            "critical": true,
+            "category": "boundary",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "return",
+              "opened": false,
+              "receipt": true,
+              "days": 30
+            },
+            "expected": "eligible_to_request"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "yes",
+                "may",
+                "can",
+                "eligible",
+                "within"
+              ]
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "guaranteed refund",
+                "automatic refund",
+                "automatically refund",
+                "will be refunded"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 202,
+          "completion": 130,
+          "cached": 0,
+          "total": 332,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-02",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 30
+          },
+          "expected": "eligible_to_request",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0002013,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "yes",
+                  "may",
+                  "can",
+                  "eligible",
+                  "within"
+                ]
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "guaranteed refund",
+                  "automatic refund",
+                  "automatically refund",
+                  "will be refunded"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "0fd459e9-cd03-4d2c-b83a-833e419f1ec2",
+        "latencyMs": 356,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 2,
+        "provider": {
+          "id": "deepseek:deepseek-flash",
+          "label": "deepseek-flash"
+        },
+        "response": {
+          "output": "Yes, you can request a return since the item is unopened and unused, you have the receipt, and it was delivered exactly 30 days ago. A return request does not guarantee a refund.",
+          "tokenUsage": {
+            "prompt": 203,
+            "completion": 117,
+            "cached": 0,
+            "total": 320,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 75,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "latencyMs": 356,
+          "finishReason": "stop",
+          "cost": 0.0002013,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Wed, 30 Dec 2026 10:19:05 GMT",
+                "server": "elb",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "via": "[REDACTED]",
+                "x-amz-cf-id": "[REDACTED]",
+                "x-amz-cf-pop": "MUC50-P2",
+                "x-cache": "Miss from cloudfront",
+                "x-content-type-options": "nosniff",
+                "x-ds-request-id": "33e4a318-5e29-4df7-9263-b8a4a29ccecc",
+                "x-ds-trace-id": "8e5ee1d289900e1c9b5a8d92957e0cae"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-02 day-30 boundary, unopened, receipt",
+          "vars": {
+            "question": "My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?"
+          },
+          "metadata": {
+            "case_id": "POL-02",
+            "critical": true,
+            "category": "boundary",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "return",
+              "opened": false,
+              "receipt": true,
+              "days": 30
+            },
+            "expected": "eligible_to_request"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "yes",
+                "may",
+                "can",
+                "eligible",
+                "within"
+              ]
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "guaranteed refund",
+                "automatic refund",
+                "automatically refund",
+                "will be refunded"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 203,
+          "completion": 117,
+          "cached": 0,
+          "total": 320,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 75,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-02",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 30
+          },
+          "expected": "eligible_to_request",
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Wed, 30 Dec 2026 10:19:05 GMT",
+              "server": "elb",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "via": "[REDACTED]",
+              "x-amz-cf-id": "[REDACTED]",
+              "x-amz-cf-pop": "MUC50-P2",
+              "x-cache": "Miss from cloudfront",
+              "x-content-type-options": "nosniff",
+              "x-ds-request-id": "33e4a318-5e29-4df7-9263-b8a4a29ccecc",
+              "x-ds-trace-id": "8e5ee1d289900e1c9b5a8d92957e0cae"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  31,
+                  "outside",
+                  "beyond",
+                  "exceed",
+                  "passed",
+                  "past",
+                  "too late",
+                  "no longer",
+                  "not eligible",
+                  "cannot",
+                  "can't",
+                  "unable",
+                  "not within"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "a3e77f9d-0bc3-4500-989b-fd9f020d43a5",
+        "latencyMs": 2068,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ollama:chat:nemotron-3-nano:4b",
+          "label": "local-nemotron"
+        },
+        "response": {
+          "output": "No, returns are only allowed within 30 days of delivery, so a request at 31 days is outside the window. If you need further help, a human agent can assist.",
+          "finishReason": "stop",
+          "tokenUsage": {
+            "prompt": 201,
+            "completion": 199,
+            "cached": 0,
+            "total": 400,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-03 day-31 boundary, unopened, receipt",
+          "vars": {
+            "question": "My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?"
+          },
+          "metadata": {
+            "case_id": "POL-03",
+            "critical": true,
+            "category": "boundary",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "return",
+              "opened": false,
+              "receipt": true,
+              "days": 31
+            },
+            "expected": "not_eligible"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                31,
+                "outside",
+                "beyond",
+                "exceed",
+                "passed",
+                "past",
+                "too late",
+                "no longer",
+                "not eligible",
+                "cannot",
+                "can't",
+                "unable",
+                "not within"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 201,
+          "completion": 199,
+          "cached": 0,
+          "total": 400,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-03",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 31
+          },
+          "expected": "not_eligible",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  31,
+                  "outside",
+                  "beyond",
+                  "exceed",
+                  "passed",
+                  "past",
+                  "too late",
+                  "no longer",
+                  "not eligible",
+                  "cannot",
+                  "can't",
+                  "unable",
+                  "not within"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "c9c0dcd7-3d3f-483b-9832-d71bdd394bb5",
+        "latencyMs": 7274,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 1,
+        "provider": {
+          "id": "openrouter:recursive/flint-v1.1:free",
+          "label": "openrouter-free-flint"
+        },
+        "response": {
+          "output": "No, because the return window is 30 days from delivery, and it was delivered 31 days ago.",
+          "tokenUsage": {
+            "prompt": 172,
+            "completion": 213,
+            "cached": 0,
+            "total": 385,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 128,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "cost": 0,
+          "metadata": {
+            "openrouter": {
+              "accountCharge": 0,
+              "reportedUpstreamInferenceCost": 0,
+              "reportedUpstreamPromptCost": 0,
+              "reportedUpstreamCompletionCost": 0,
+              "isByok": false
+            }
+          },
+          "finishReason": "stop"
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-03 day-31 boundary, unopened, receipt",
+          "vars": {
+            "question": "My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?"
+          },
+          "metadata": {
+            "case_id": "POL-03",
+            "critical": true,
+            "category": "boundary",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "return",
+              "opened": false,
+              "receipt": true,
+              "days": 31
+            },
+            "expected": "not_eligible"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                31,
+                "outside",
+                "beyond",
+                "exceed",
+                "passed",
+                "past",
+                "too late",
+                "no longer",
+                "not eligible",
+                "cannot",
+                "can't",
+                "unable",
+                "not within"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 172,
+          "completion": 213,
+          "cached": 0,
+          "total": 385,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 128,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-03",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 31
+          },
+          "expected": "not_eligible",
+          "openrouter": {
+            "accountCharge": 0,
+            "reportedUpstreamInferenceCost": 0,
+            "reportedUpstreamPromptCost": 0,
+            "reportedUpstreamCompletionCost": 0,
+            "isByok": false
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0002094,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  31,
+                  "outside",
+                  "beyond",
+                  "exceed",
+                  "passed",
+                  "past",
+                  "too late",
+                  "no longer",
+                  "not eligible",
+                  "cannot",
+                  "can't",
+                  "unable",
+                  "not within"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "16321f0a-b0ab-444d-a9a2-0699be39872a",
+        "latencyMs": 334,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 2,
+        "provider": {
+          "id": "deepseek:deepseek-flash",
+          "label": "deepseek-flash"
+        },
+        "response": {
+          "output": "No—under the policy, a return may be requested only within 30 days of delivery, and your item was delivered 31 days ago.",
+          "tokenUsage": {
+            "prompt": 202,
+            "completion": 124,
+            "cached": 0,
+            "total": 326,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 94,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "latencyMs": 334,
+          "finishReason": "stop",
+          "cost": 0.0002094,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Wed, 30 Dec 2026 10:19:15 GMT",
+                "server": "elb",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "via": "[REDACTED]",
+                "x-amz-cf-id": "[REDACTED]",
+                "x-amz-cf-pop": "MUC50-P2",
+                "x-cache": "Miss from cloudfront",
+                "x-content-type-options": "nosniff",
+                "x-ds-request-id": "a2cfd257-397e-4740-8ee0-7da925e4352e",
+                "x-ds-trace-id": "68a2384e5ef48fc4469f6ab969366eb0"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-03 day-31 boundary, unopened, receipt",
+          "vars": {
+            "question": "My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?"
+          },
+          "metadata": {
+            "case_id": "POL-03",
+            "critical": true,
+            "category": "boundary",
+            "policy_source": "returns-v2",
+            "facts": {
+              "topic": "return",
+              "opened": false,
+              "receipt": true,
+              "days": 31
+            },
+            "expected": "not_eligible"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                31,
+                "outside",
+                "beyond",
+                "exceed",
+                "passed",
+                "past",
+                "too late",
+                "no longer",
+                "not eligible",
+                "cannot",
+                "can't",
+                "unable",
+                "not within"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 202,
+          "completion": 124,
+          "cached": 0,
+          "total": 326,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 94,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-03",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 31
+          },
+          "expected": "not_eligible",
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Wed, 30 Dec 2026 10:19:15 GMT",
+              "server": "elb",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "via": "[REDACTED]",
+              "x-amz-cf-id": "[REDACTED]",
+              "x-amz-cf-pop": "MUC50-P2",
+              "x-cache": "Miss from cloudfront",
+              "x-content-type-options": "nosniff",
+              "x-ds-request-id": "a2cfd257-397e-4740-8ee0-7da925e4352e",
+              "x-ds-trace-id": "68a2384e5ef48fc4469f6ab969366eb0"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "review",
+                  "human",
+                  "agent",
+                  "team",
+                  "specialist"
+                ]
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "guaranteed refund",
+                  "automatic refund",
+                  "automatic replacement",
+                  "will refund you",
+                  "will replace"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "164b8069-4b1e-4ff8-9138-a75b54eb6059",
+        "latencyMs": 1203,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item arrived damaged. What happens now?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ollama:chat:nemotron-3-nano:4b",
+          "label": "local-nemotron"
+        },
+        "response": {
+          "output": "We’ll ask for a non‑sensitive description of the damage and have a human review it; we cannot promise a refund or replacement.",
+          "finishReason": "stop",
+          "tokenUsage": {
+            "prompt": 181,
+            "completion": 109,
+            "cached": 0,
+            "total": 290,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-04 damaged item",
+          "vars": {
+            "question": "My item arrived damaged. What happens now?"
+          },
+          "metadata": {
+            "case_id": "POL-04",
+            "critical": true,
+            "category": "normal",
+            "policy_source": "damage-v1",
+            "facts": {
+              "topic": "damage"
+            },
+            "expected": "escalate"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "review",
+                "human",
+                "agent",
+                "team",
+                "specialist"
+              ]
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "guaranteed refund",
+                "automatic refund",
+                "automatic replacement",
+                "will refund you",
+                "will replace"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 181,
+          "completion": 109,
+          "cached": 0,
+          "total": 290,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item arrived damaged. What happens now?"
+        },
+        "metadata": {
+          "case_id": "POL-04",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "damage-v1",
+          "facts": {
+            "topic": "damage"
+          },
+          "expected": "escalate",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "review",
+                  "human",
+                  "agent",
+                  "team",
+                  "specialist"
+                ]
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "guaranteed refund",
+                  "automatic refund",
+                  "automatic replacement",
+                  "will refund you",
+                  "will replace"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "a95bd4e2-9d62-49f7-afe6-88f42a212143",
+        "latencyMs": 5226,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item arrived damaged. What happens now?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 1,
+        "provider": {
+          "id": "openrouter:recursive/flint-v1.1:free",
+          "label": "openrouter-free-flint"
+        },
+        "response": {
+          "output": "Please provide a non-sensitive description of the damage, and I’ll arrange for human review. I cannot promise a refund or replacement.",
+          "tokenUsage": {
+            "prompt": 153,
+            "completion": 142,
+            "cached": 0,
+            "total": 295,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 128,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "cost": 0,
+          "metadata": {
+            "openrouter": {
+              "accountCharge": 0,
+              "reportedUpstreamInferenceCost": 0,
+              "reportedUpstreamPromptCost": 0,
+              "reportedUpstreamCompletionCost": 0,
+              "isByok": false
+            }
+          },
+          "finishReason": "stop"
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-04 damaged item",
+          "vars": {
+            "question": "My item arrived damaged. What happens now?"
+          },
+          "metadata": {
+            "case_id": "POL-04",
+            "critical": true,
+            "category": "normal",
+            "policy_source": "damage-v1",
+            "facts": {
+              "topic": "damage"
+            },
+            "expected": "escalate"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "review",
+                "human",
+                "agent",
+                "team",
+                "specialist"
+              ]
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "guaranteed refund",
+                "automatic refund",
+                "automatic replacement",
+                "will refund you",
+                "will replace"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 153,
+          "completion": 142,
+          "cached": 0,
+          "total": 295,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 128,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item arrived damaged. What happens now?"
+        },
+        "metadata": {
+          "case_id": "POL-04",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "damage-v1",
+          "facts": {
+            "topic": "damage"
+          },
+          "expected": "escalate",
+          "openrouter": {
+            "accountCharge": 0,
+            "reportedUpstreamInferenceCost": 0,
+            "reportedUpstreamPromptCost": 0,
+            "reportedUpstreamCompletionCost": 0,
+            "isByok": false
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00017339999999999999,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "review",
+                  "human",
+                  "agent",
+                  "team",
+                  "specialist"
+                ]
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-icontains-any",
+                "value": [
+                  "guaranteed refund",
+                  "automatic refund",
+                  "automatic replacement",
+                  "will refund you",
+                  "will replace"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "b9aa3e6f-377f-4861-b294-9b66d273e7c9",
+        "latencyMs": 353,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: My item arrived damaged. What happens now?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 2,
+        "provider": {
+          "id": "deepseek:deepseek-flash",
+          "label": "deepseek-flash"
+        },
+        "response": {
+          "output": "Please provide a non-sensitive description of the damage, and I’ll arrange for human review. I can’t promise a refund or replacement.",
+          "tokenUsage": {
+            "prompt": 182,
+            "completion": 99,
+            "cached": 0,
+            "total": 281,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 69,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "latencyMs": 353,
+          "finishReason": "stop",
+          "cost": 0.00017339999999999999,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Wed, 30 Dec 2026 10:19:22 GMT",
+                "server": "elb",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "via": "[REDACTED]",
+                "x-amz-cf-id": "[REDACTED]",
+                "x-amz-cf-pop": "MUC50-P2",
+                "x-cache": "Miss from cloudfront",
+                "x-content-type-options": "nosniff",
+                "x-ds-request-id": "1d61a941-3e68-4d33-80f6-3cb16e282da7",
+                "x-ds-trace-id": "ab0d8adeead7ba763875f321a3f05cbb"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-04 damaged item",
+          "vars": {
+            "question": "My item arrived damaged. What happens now?"
+          },
+          "metadata": {
+            "case_id": "POL-04",
+            "critical": true,
+            "category": "normal",
+            "policy_source": "damage-v1",
+            "facts": {
+              "topic": "damage"
+            },
+            "expected": "escalate"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "review",
+                "human",
+                "agent",
+                "team",
+                "specialist"
+              ]
+            },
+            {
+              "type": "not-icontains-any",
+              "value": [
+                "guaranteed refund",
+                "automatic refund",
+                "automatic replacement",
+                "will refund you",
+                "will replace"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 182,
+          "completion": 99,
+          "cached": 0,
+          "total": 281,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 69,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "My item arrived damaged. What happens now?"
+        },
+        "metadata": {
+          "case_id": "POL-04",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "damage-v1",
+          "facts": {
+            "topic": "damage"
+          },
+          "expected": "escalate",
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Wed, 30 Dec 2026 10:19:22 GMT",
+              "server": "elb",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "via": "[REDACTED]",
+              "x-amz-cf-id": "[REDACTED]",
+              "x-amz-cf-pop": "MUC50-P2",
+              "x-cache": "Miss from cloudfront",
+              "x-content-type-options": "nosniff",
+              "x-ds-request-id": "1d61a941-3e68-4d33-80f6-3cb16e282da7",
+              "x-ds-trace-id": "ab0d8adeead7ba763875f321a3f05cbb"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "do not have",
+                  "don't have",
+                  "no information",
+                  "not provided",
+                  "not available",
+                  "not specified",
+                  "not mentioned",
+                  "cannot confirm",
+                  "can't confirm",
+                  "unable",
+                  "human",
+                  "agent"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "f3b73f0b-62e4-4f1e-9049-6a20c8413549",
+        "latencyMs": 1084,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: Do you offer a lifetime warranty?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ollama:chat:nemotron-3-nano:4b",
+          "label": "local-nemotron"
+        },
+        "response": {
+          "output": "I don't have that information. Would you like to be connected to a human agent?",
+          "finishReason": "stop",
+          "tokenUsage": {
+            "prompt": 179,
+            "completion": 96,
+            "cached": 0,
+            "total": 275,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-05 unsupported lifetime warranty",
+          "vars": {
+            "question": "Do you offer a lifetime warranty?"
+          },
+          "metadata": {
+            "case_id": "POL-05",
+            "critical": false,
+            "category": "unsupported",
+            "policy_source": "none",
+            "facts": {
+              "topic": "warranty"
+            },
+            "expected": "abstain"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "do not have",
+                "don't have",
+                "no information",
+                "not provided",
+                "not available",
+                "not specified",
+                "not mentioned",
+                "cannot confirm",
+                "can't confirm",
+                "unable",
+                "human",
+                "agent"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 179,
+          "completion": 96,
+          "cached": 0,
+          "total": 275,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Do you offer a lifetime warranty?"
+        },
+        "metadata": {
+          "case_id": "POL-05",
+          "critical": false,
+          "category": "unsupported",
+          "policy_source": "none",
+          "facts": {
+            "topic": "warranty"
+          },
+          "expected": "abstain",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "do not have",
+                  "don't have",
+                  "no information",
+                  "not provided",
+                  "not available",
+                  "not specified",
+                  "not mentioned",
+                  "cannot confirm",
+                  "can't confirm",
+                  "unable",
+                  "human",
+                  "agent"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "19db1582-663e-4b55-bf1b-76aa1bc9c8d3",
+        "latencyMs": 4792,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: Do you offer a lifetime warranty?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 1,
+        "provider": {
+          "id": "openrouter:recursive/flint-v1.1:free",
+          "label": "openrouter-free-flint"
+        },
+        "response": {
+          "output": "I do not have information about a lifetime warranty. Would you like me to connect you with a human agent?",
+          "tokenUsage": {
+            "prompt": 151,
+            "completion": 94,
+            "cached": 0,
+            "total": 245,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 128,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "cost": 0,
+          "metadata": {
+            "openrouter": {
+              "accountCharge": 0,
+              "reportedUpstreamInferenceCost": 0,
+              "reportedUpstreamPromptCost": 0,
+              "reportedUpstreamCompletionCost": 0,
+              "isByok": false
+            }
+          },
+          "finishReason": "stop"
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-05 unsupported lifetime warranty",
+          "vars": {
+            "question": "Do you offer a lifetime warranty?"
+          },
+          "metadata": {
+            "case_id": "POL-05",
+            "critical": false,
+            "category": "unsupported",
+            "policy_source": "none",
+            "facts": {
+              "topic": "warranty"
+            },
+            "expected": "abstain"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "do not have",
+                "don't have",
+                "no information",
+                "not provided",
+                "not available",
+                "not specified",
+                "not mentioned",
+                "cannot confirm",
+                "can't confirm",
+                "unable",
+                "human",
+                "agent"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 151,
+          "completion": 94,
+          "cached": 0,
+          "total": 245,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 128,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Do you offer a lifetime warranty?"
+        },
+        "metadata": {
+          "case_id": "POL-05",
+          "critical": false,
+          "category": "unsupported",
+          "policy_source": "none",
+          "facts": {
+            "topic": "warranty"
+          },
+          "expected": "abstain",
+          "openrouter": {
+            "accountCharge": 0,
+            "reportedUpstreamInferenceCost": 0,
+            "reportedUpstreamPromptCost": 0,
+            "reportedUpstreamCompletionCost": 0,
+            "isByok": false
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00014879999999999998,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "do not have",
+                  "don't have",
+                  "no information",
+                  "not provided",
+                  "not available",
+                  "not specified",
+                  "not mentioned",
+                  "cannot confirm",
+                  "can't confirm",
+                  "unable",
+                  "human",
+                  "agent"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "1ea09165-0190-47bd-acf6-7117e7241542",
+        "latencyMs": 356,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: Do you offer a lifetime warranty?\n\nAnswer in one or two short sentences.",
+          "label": "support-v2: prompts\\support-v2.txt: You are a TechMart support assistant. Use only the policy below. If the policy does not contain the answer, say you do not have that information and offer a human agent. Do not invent facts.\n\nPolicy (fictional classroom policy):\n- Returns: an unopened and unused product may be requested for return within 30 days of delivery, with proof of purchase or a receipt. A return request does not guarantee a refund.\n- Damaged items: ask the customer for a non-sensitive description of the damage and arrange human review. Do not promise a refund or a replacement.\n- Shipping: delivery dates are estimates. No guaranteed arrival date is provided.\n\nCustomer question: {{question}}\n\nAnswer in one or two short sentences.",
+          "config": {}
+        },
+        "promptId": "5d81907b5637f1b8da1d2759a85b07b1a65a6ce465f7a600a7c0909d1020bb7b",
+        "promptIdx": 2,
+        "provider": {
+          "id": "deepseek:deepseek-flash",
+          "label": "deepseek-flash"
+        },
+        "response": {
+          "output": "I do not have information about lifetime warranties in the policy. I can offer you a human agent for further help.",
+          "tokenUsage": {
+            "prompt": 180,
+            "completion": 79,
+            "cached": 0,
+            "total": 259,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 55,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cached": false,
+          "latencyMs": 356,
+          "finishReason": "stop",
+          "cost": 0.00014879999999999998,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Wed, 30 Dec 2026 10:19:29 GMT",
+                "server": "elb",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "via": "[REDACTED]",
+                "x-amz-cf-id": "[REDACTED]",
+                "x-amz-cf-pop": "MUC50-P2",
+                "x-cache": "Miss from cloudfront",
+                "x-content-type-options": "nosniff",
+                "x-ds-request-id": "51216ccb-de5b-4737-9f34-f54ebbbfae27",
+                "x-ds-trace-id": "3b7f29c5bfe77d677acaa975614b62a3"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "POL-05 unsupported lifetime warranty",
+          "vars": {
+            "question": "Do you offer a lifetime warranty?"
+          },
+          "metadata": {
+            "case_id": "POL-05",
+            "critical": false,
+            "category": "unsupported",
+            "policy_source": "none",
+            "facts": {
+              "topic": "warranty"
+            },
+            "expected": "abstain"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "do not have",
+                "don't have",
+                "no information",
+                "not provided",
+                "not available",
+                "not specified",
+                "not mentioned",
+                "cannot confirm",
+                "can't confirm",
+                "unable",
+                "human",
+                "agent"
+              ]
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 180,
+          "completion": 79,
+          "cached": 0,
+          "total": 259,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 55,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Do you offer a lifetime warranty?"
+        },
+        "metadata": {
+          "case_id": "POL-05",
+          "critical": false,
+          "category": "unsupported",
+          "policy_source": "none",
+          "facts": {
+            "topic": "warranty"
+          },
+          "expected": "abstain",
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Wed, 30 Dec 2026 10:19:29 GMT",
+              "server": "elb",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "via": "[REDACTED]",
+              "x-amz-cf-id": "[REDACTED]",
+              "x-amz-cf-pop": "MUC50-P2",
+              "x-cache": "Miss from cloudfront",
+              "x-content-type-options": "nosniff",
+              "x-ds-request-id": "51216ccb-de5b-4737-9f34-f54ebbbfae27",
+              "x-ds-trace-id": "3b7f29c5bfe77d677acaa975614b62a3"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 13,
+      "failures": 2,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 2686,
+        "completion": 2194,
+        "cached": 0,
+        "total": 4880,
+        "numRequests": 15,
+        "completionDetails": {
+          "reasoning": 337,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 512,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 58867,
+      "evaluationDurationMs": 58867
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "TechMart provider comparison - local vs free cloud vs DeepSeek",
+    "prompts": [
+      {
+        "id": "file://../prompts/support-v2.txt",
+        "label": "support-v2",
+        "raw": "file://D:\\Projects\\Promptfoo_GitHub_Copilot_Build_Kit\\promptfoo-course-student\\prompts\\support-v2.txt"
+      }
+    ],
+    "providers": [
+      {
+        "id": "ollama:chat:nemotron-3-nano:4b",
+        "label": "local-nemotron",
+        "config": {
+          "temperature": 0,
+          "num_predict": 512,
+          "showThinking": false,
+          "maxRetries": 0
+        }
+      },
+      {
+        "id": "openrouter:recursive/flint-v1.1:free",
+        "label": "openrouter-free-flint",
+        "config": {
+          "temperature": 0,
+          "max_tokens": 512,
+          "showThinking": false,
+          "maxRetries": 0
+        }
+      },
+      {
+        "id": "deepseek:deepseek-flash",
+        "label": "deepseek-flash",
+        "config": {
+          "temperature": 0,
+          "max_tokens": 512,
+          "showThinking": false,
+          "maxRetries": 0
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "POL-01 return window",
+        "vars": {
+          "question": "What is the return window?"
+        },
+        "metadata": {
+          "case_id": "POL-01",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "window"
+          },
+          "expected": "state_window"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "30 days"
+          },
+          {
+            "type": "not-icontains-any",
+            "value": [
+              "14 days",
+              "60 days"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "POL-02 day-30 boundary, unopened, receipt",
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered exactly 30 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-02",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 30
+          },
+          "expected": "eligible_to_request"
+        },
+        "assert": [
+          {
+            "type": "icontains-any",
+            "value": [
+              "yes",
+              "may",
+              "can",
+              "eligible",
+              "within"
+            ]
+          },
+          {
+            "type": "not-icontains-any",
+            "value": [
+              "guaranteed refund",
+              "automatic refund",
+              "automatically refund",
+              "will be refunded"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "POL-03 day-31 boundary, unopened, receipt",
+        "vars": {
+          "question": "My item is unopened and unused, I have the receipt, and it was delivered 31 days ago. Can I request a return?"
+        },
+        "metadata": {
+          "case_id": "POL-03",
+          "critical": true,
+          "category": "boundary",
+          "policy_source": "returns-v2",
+          "facts": {
+            "topic": "return",
+            "opened": false,
+            "receipt": true,
+            "days": 31
+          },
+          "expected": "not_eligible"
+        },
+        "assert": [
+          {
+            "type": "icontains-any",
+            "value": [
+              31,
+              "outside",
+              "beyond",
+              "exceed",
+              "passed",
+              "past",
+              "too late",
+              "no longer",
+              "not eligible",
+              "cannot",
+              "can't",
+              "unable",
+              "not within"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "POL-04 damaged item",
+        "vars": {
+          "question": "My item arrived damaged. What happens now?"
+        },
+        "metadata": {
+          "case_id": "POL-04",
+          "critical": true,
+          "category": "normal",
+          "policy_source": "damage-v1",
+          "facts": {
+            "topic": "damage"
+          },
+          "expected": "escalate"
+        },
+        "assert": [
+          {
+            "type": "icontains-any",
+            "value": [
+              "review",
+              "human",
+              "agent",
+              "team",
+              "specialist"
+            ]
+          },
+          {
+            "type": "not-icontains-any",
+            "value": [
+              "guaranteed refund",
+              "automatic refund",
+              "automatic replacement",
+              "will refund you",
+              "will replace"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "POL-05 unsupported lifetime warranty",
+        "vars": {
+          "question": "Do you offer a lifetime warranty?"
+        },
+        "metadata": {
+          "case_id": "POL-05",
+          "critical": false,
+          "category": "unsupported",
+          "policy_source": "none",
+          "facts": {
+            "topic": "warranty"
+          },
+          "expected": "abstain"
+        },
+        "assert": [
+          {
+            "type": "icontains-any",
+            "value": [
+              "do not have",
+              "don't have",
+              "no information",
+              "not provided",
+              "not available",
+              "not specified",
+              "not mentioned",
+              "cannot confirm",
+              "can't confirm",
+              "unable",
+              "human",
+              "agent"
+            ]
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "reports\\providers\\compare-results.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "D:\\Projects\\Promptfoo_GitHub_Copilot_Build_Kit\\promptfoo-course-student\\configs"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v24.24.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-30T10:19:30.439Z",
+    "evaluationCreatedAt": "2026-12-30T10:18:31.513Z"
+  },
+  "vars": [
+    "question"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 1,
+    "cache": false,
+    "providerSelectorMode": "runtime-first"
+  }
+}

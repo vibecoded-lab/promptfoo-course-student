@@ -168,3 +168,6 @@ The full guide is [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md). Quick fixe
 Optional cloud material, separate from the free local core: three-provider comparisons for Modules 2-6 (local Nemotron, a pinned free OpenRouter model, DeepSeek), results and cost model in [docs/final-provider-experiments.md](docs/final-provider-experiments.md), and the manual opt-in workflow `.github/workflows/cloud-evaluation.yml` (needs your own environment `cloud-evaluation` and secrets; not yet run on GitHub because the owner has not created them). Cloud keys are read from environment variables only; the core course never needs them.
 
 
+
+Lecture 2.4 provider add-on: [docs/lecture-2.4-providers.md](docs/lecture-2.4-providers.md), checkpoint `lecture-2.4-providers`. Lecture 1.1 exercise: [exercises/1.1/README.md](exercises/1.1/README.md).
+

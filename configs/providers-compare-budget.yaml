@@ -1,0 +1,36 @@
+# Lecture 2.4 enhancement, step 3: the free OpenRouter model returned an EMPTY answer at max_tokens 512 because it used the whole
+# budget on hidden reasoning (completion_tokens 512, visible text ""). Only the output budget changes here; every assertion is unchanged.
+description: TechMart provider comparison - free OpenRouter model with a larger output budget
+prompts:
+  - id: file://../prompts/support-v2.txt
+    label: support-v2
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 512
+      showThinking: false
+      maxRetries: 0
+  - id: openrouter:recursive/flint-v1.1:free
+    label: openrouter-free-flint
+    config:
+      temperature: 0
+      max_tokens: 2048
+      showThinking: false
+      maxRetries: 0
+  - id: deepseek:deepseek-flash
+    label: deepseek-flash
+    config:
+      temperature: 0
+      max_tokens: 512
+      showThinking: false
+      maxRetries: 0
+defaultTest:
+  options:
+    transform: output.replace(/[\u00a0\u202f]/g, ' ')
+  assert:
+    - type: javascript
+      metric: non-empty
+      value: output.trim().length > 0
+tests: file://../datasets/dev.yaml

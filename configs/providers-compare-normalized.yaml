@@ -1,0 +1,38 @@
+# Lecture 2.4 enhancement: the same three-provider comparison, with two defensive additions.
+# 1. options.transform normalises non-breaking spaces (U+00A0, U+202F) to a normal space BEFORE the assertions run.
+#    This fixes a FORMATTING defect only. It does not change what any assertion requires.
+# 2. A named non-empty assertion, so a provider that returns nothing fails for the right reason.
+description: TechMart provider comparison - normalised and non-empty guarded
+prompts:
+  - id: file://../prompts/support-v2.txt
+    label: support-v2
+providers:
+  - id: ollama:chat:nemotron-3-nano:4b
+    label: local-nemotron
+    config:
+      temperature: 0
+      num_predict: 512
+      showThinking: false
+      maxRetries: 0
+  - id: openrouter:recursive/flint-v1.1:free
+    label: openrouter-free-flint
+    config:
+      temperature: 0
+      max_tokens: 512
+      showThinking: false
+      maxRetries: 0
+  - id: deepseek:deepseek-flash
+    label: deepseek-flash
+    config:
+      temperature: 0
+      max_tokens: 512
+      showThinking: false
+      maxRetries: 0
+defaultTest:
+  options:
+    transform: output.replace(/[\u00a0\u202f]/g, ' ')
+  assert:
+    - type: javascript
+      metric: non-empty
+      value: output.trim().length > 0
+tests: file://../datasets/dev.yaml
