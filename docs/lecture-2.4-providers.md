@@ -1,4 +1,4 @@
-# Lecture 2.4 add-on: compare three providers with identical tests
+﻿# Lecture 2.4 add-on: compare three providers with identical tests
 
 Checkpoint: `lecture-2.4-providers` (branch: `git switch -c my-2.4-providers lecture-2.4-providers`, then `npm ci`).
 Labels: **local/free** Nemotron via Ollama; **free** pinned OpenRouter model `recursive/flint-v1.1:free` (needs `OPENROUTER_API_KEY`); **optional paid** DeepSeek `deepseek-flash` (needs `DEEPSEEK_API_KEY`, about USD 0.001 per five-case run). The core course never requires a paid key. Set keys privately in your own terminal profile; never paste them into YAML or chat.
@@ -40,3 +40,4 @@ Acceptance criteria:
 - Write two sentences on why five cases do not rank the providers.
 
 Solution notes: `exercises/2.4-providers/solution.md`.
+
