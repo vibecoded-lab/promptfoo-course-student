@@ -12,7 +12,7 @@ Start any lecture with `git switch -c my-lecture-<id> lecture-<id>-start` (see [
 - **Lecture page:** [docs/lecture-1.1.md](lecture-1.1.md)
 - **Checkpoints:** start `lecture-1.1-start`, end `lecture-1.1-end`, solution `lecture-1.1-solution`; also `lecture-1.1-detected` (the detected-failure state)
 - **Follow along:** `git switch -c my-lecture-1.1 lecture-1.1-start`
-- **Exercise:** [exercises/1.1/README.md](../exercises/1.1/README.md); solution notes at tag `lecture-1.1-solution` (`git show lecture-1.1-solution:solutions/1.1/README.md`)
+- **Exercise:** [exercises/1.1/README.md](../exercises/1.1/README.md); solution notes: [solutions/1.1/README.md](../solutions/1.1/README.md) on `main` (the original published `lecture-1.1-solution` tag holds only the solution file: `git show lecture-1.1-solution:solutions/1.1/exercise.yaml`)
 - **Key files:** `src/fixture-provider.mjs`, `configs/intro.yaml`, `exercises/1.1/`
 - **Provider:** Offline fixture (no model)
 - **Commands:**

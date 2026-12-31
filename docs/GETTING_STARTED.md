@@ -99,7 +99,7 @@ git diff my-lecture-1.3 lecture-1.3-end -- configs src scripts tests
 git diff lecture-1.3-start lecture-1.3-end --stat
 ```
 
-`git show` and `git diff` only read. Nothing in this section changes your branch.
+`git show` and `git diff` only read. Nothing in this section changes your branch. (Lecture 1.1 is the one exception to the `git show` line above: its solution notes are `solutions/1.1/README.md` on `main`; the original 1.1 solution tag holds only `solutions/1.1/exercise.yaml`.)
 
 ## 5. Keep your own work
 
