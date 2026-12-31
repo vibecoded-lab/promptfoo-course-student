@@ -6,7 +6,7 @@ Read the **first** error, not the last. Commands are Bash (Git Bash on Windows).
 |---|---|---|
 | `promptfoo: command not found` or `npx` tries to download | dependencies missing, or wrong folder | `cd` to the folder with `package.json`, run `npm ci`, then use `npx --no-install promptfoo` |
 | Unsupported Node version warning | Node older than 22.22.2 | install Node.js 24 LTS, reopen the terminal, run `node --version` |
-| `npm ci` fails with a lockfile error | edited `package.json` by hand | `git checkout -- package.json package-lock.json`, then `npm ci` |
+| `npm ci` fails with a lockfile error | edited `package.json` by hand | save your work first (`git stash push -m wip`), restore the files with `git restore package.json package-lock.json`, then `npm ci`; `git stash pop` brings your other edits back |
 | PowerShell blocks `npm.ps1` ("running scripts is disabled") | Windows execution policy in PowerShell | use Git Bash for course commands (the course standard), or run `npm.cmd` |
 | `py: command not found` | Windows launcher not on PATH in this shell | on Windows install Python 3 from python.org with the launcher; on macOS/Linux use `python3` |
 | `ollama: command not found` or connection refused on port 11434 | Ollama not installed or not running | install and start Ollama; `curl -s http://127.0.0.1:11434/api/tags` should return JSON |

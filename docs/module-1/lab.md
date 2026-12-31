@@ -1,6 +1,16 @@
 # Module 1 practical lab: from a green check to a trustworthy check
 
-**Time:** about 30 minutes. **Cost:** none. **Terminal:** Bash (Git Bash on Windows). **Start:** `main` after `npm ci`, or `git checkout lecture-1.5-end`.
+<!-- LAB-PREFACE:START (standard preface; the numbered tasks below are the lab) -->
+| | |
+|---|---|
+| **Estimated time** | about 30 minutes |
+| **Code checkpoint** | `lecture-1.5-end`: `git switch -c my-module-1 lecture-1.5-end` (your own branch; never edit the tag) |
+| **Where to read this lab** | On `main` or in the guide worktree. The lab text is not inside the `lecture-1.5-end` code checkpoint; see [GETTING_STARTED.md](../GETTING_STARTED.md#2-the-guide-worktree-docs-exercises-labs-and-quizzes) |
+| **Prerequisites** | Lectures 1.1-1.5 watched; `npm ci` done. Parts A, B and D need no model. Part C needs Ollama with `nemotron-3-nano:4b`. |
+| **Provider** | Offline fixtures (Parts A, B, D, E); local Ollama (Part C); OpenRouter is an optional extra |
+| **Terminal** | Bash (Git Bash on Windows) |
+| **Solution** | [lab-solution.md](lab-solution.md) (try the lab first) |
+<!-- LAB-PREFACE:END -->
 
 You will repeat the Module 1 workflow on your own: run, read the evidence, find a weak check, strengthen it, and write down what is and is not proven. Use a new timestamped report name for every run.
 
@@ -69,3 +79,20 @@ You are done when:
 - [ ] Your triage note is evidence-based.
 
 An answer outline is in [lab-solution.md](lab-solution.md). Try the lab first.
+
+<!-- LAB-FOOTER:START -->
+## Acceptance criteria
+
+The completion check at the end of this lab is the acceptance list; it is complete when every box is true.
+
+## Troubleshooting
+
+- `promptfoo: not found`: run `npm ci` in the folder with `package.json`.
+- Exit `100` in Part A step 2 is expected (the wrong fixture is meant to fail).
+- Part C fails with `model ... not found`: that is a provider error; run `ollama pull nemotron-3-nano:4b`. Skip Part C if you cannot run Ollama; the rest of the lab is independent.
+- More in [../TROUBLESHOOTING.md](../TROUBLESHOOTING.md).
+
+## Solution and next step
+
+[lab-solution.md](lab-solution.md) holds the assessment criteria or answer outline. Then take the [Module 1 quiz](quiz.md); its answers are in [quiz-answers.md](quiz-answers.md).
+<!-- LAB-FOOTER:END -->

@@ -1,24 +1,54 @@
 # Module 3 quiz
 
-1. Why is `contains: return` a weak assertion for a return-policy answer?
-2. A fenced JSON answer passes `contains` but fails `is-json`. What does each result tell you?
-3. Why do the oracles read the expected action and days from test vars and not from the prompt?
-4. What is the difference between a failing assertion and a provider or infrastructure error?
-5. Python `int("30")` succeeds. Why can that make an oracle wrong, and how did we expose it?
-6. Why is agreement between two oracles not proof that both are right?
-7. What does `factuality` measure, and what does it not measure?
-8. Why must a model-graded assertion name its grader explicitly?
-9. With `threshold: 0.8`, what happens to `pass:false, score 0.9`, `pass:true, score 0.7` and `pass:true, score 0.8`?
-10. A judge agrees with humans on 64% of 11 cases. Why is the critical-miss count more important than that number?
+Ten multiple-choice questions, one correct answer each. Attempt them before opening [quiz-answers.md](quiz-answers.md). The questions follow the lectures and the module lab; every answer is explained there.
 
-## Answers
-1. It passes any answer containing the word, including the wrong 14-day policy.
-2. `contains` checks only text; `is-json` checks that the whole output is raw JSON. The fence is a contract violation.
-3. The prompt is what the model sees; expectations in it could leak the answer or be influenced by it. Vars are visible to the assertion only.
-4. A failing assertion means the answer did not meet a check; an error means the evaluation could not complete (for example a grader without a key). Never count an error as a pass.
-5. It silently converts text or floats into integers, so the oracle accepts values the contract rejects. A shared table of human-reviewed verdicts showed two disagreements.
-6. They may share the same blind spot; check against reviewed verdicts and review new cases.
-7. Consistency of an answer with a reference; not completeness of required details.
-8. Otherwise Promptfoo uses a default grader, which may need or use a paid key.
-9. Fails (explicit pass false), fails (below threshold), passes (inclusive cutoff).
-10. Agreement averages over easy cases; a critical false acceptance means a dangerous answer would ship.
+1. Why is `contains: return` a weak assertion for a return-policy answer?
+   - a) It is slow to run
+   - b) It fails every answer
+   - c) It passes any answer containing the word, including the wrong 14-day policy
+
+2. A fenced JSON answer passes `contains` but fails `is-json`. What does each result tell you?
+   - a) Both fail, because the answer is wrong
+   - b) contains checks only text; is-json needs the whole output to be raw JSON, so a fence breaks the contract
+   - c) is-json is a weaker check than contains
+
+3. Why do the oracles read the expected action and days from test vars and not from the prompt?
+   - a) The prompt is what the model sees, so expectations there could leak or influence the answer; vars are visible to assertions only
+   - b) Vars run faster than prompts
+   - c) Promptfoo forbids assertions from reading prompts
+
+4. What is the difference between a failing assertion and a provider or infrastructure error?
+   - a) There is no difference
+   - b) A failing assertion means an answer missed a check; an error means evaluation could not complete, and must never be counted as a pass
+   - c) An error is a mild failure
+
+5. Python `int("30")` succeeds. Why can that make an oracle wrong, and how did we expose it?
+   - a) int() silently converts text or floats, so the oracle accepts values the contract rejects; shared reviewed verdicts exposed two disagreements
+   - b) int() cannot parse the text 30
+   - c) Python integers are limited to eight bits
+
+6. Why is agreement between two oracles not proof that both are right?
+   - a) Agreement proves both are right
+   - b) Both may share the same blind spot, so check against reviewed verdicts and review new cases
+   - c) Agreement means the judge is calibrated
+
+7. What does `factuality` measure, and what does it not measure?
+   - a) Consistency of an answer with a reference; not completeness
+   - b) The completeness of required details
+   - c) Tone and writing style
+
+8. Why must a model-graded assertion name its grader explicitly?
+   - a) It makes the grader faster
+   - b) Without it Promptfoo uses a default grader, which may need or use a paid key
+   - c) YAML syntax requires it
+
+9. With `threshold: 0.8`, what happens to `pass:false, score 0.9`, `pass:true, score 0.7` and `pass:true, score 0.8`?
+   - a) Fails, passes, passes
+   - b) Passes, fails, passes
+   - c) Fails, fails, passes (an explicit pass:false fails, below threshold fails, the cutoff is inclusive)
+
+10. A judge agrees with humans on 64% of 11 cases. Why is the critical-miss count more important than that number?
+   - a) The critical-miss count is always larger
+   - b) Sixty-four percent is always acceptable
+   - c) Agreement averages over easy cases; one critical false acceptance means a dangerous answer would ship
+

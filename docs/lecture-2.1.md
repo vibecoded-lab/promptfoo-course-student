@@ -59,7 +59,7 @@ Run the same copy through Promptfoo **without** the checker and it still reports
 - Eval: 2 passed, exit 0. The local model prints a `Thinking:` section before its answer, and both assertions are satisfied by substring checks.
 - Mismatch copy: checker exit 1; unguarded Promptfoo exit 0 (false green).
 
-Evidence: [reports/2.1/](../reports/2.1/).
+Evidence: `reports/2.1/` (generated when you run the lecture; `reports/` is ignored by Git).
 
 ## Common errors
 
