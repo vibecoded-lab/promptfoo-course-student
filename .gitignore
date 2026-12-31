@@ -17,3 +17,23 @@ redteam.generated.yaml
 # Local editor/OS files
 .DS_Store
 Thumbs.db
+
+# Instructor-only or generated material must never enter this repository
+production/
+recordings/
+exports/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.srt
+*.zip
+*.tgz
+
+# Local clutter
+.idea/
+.vscode/*
+!.vscode/extensions.json
+coverage/
+*.tmp
+*.bak

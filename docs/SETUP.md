@@ -101,3 +101,7 @@ No API key belongs in YAML, in a command argument, in a report, in a chat or in 
 - Promptfoo: <https://www.promptfoo.dev/docs/intro/>
 - Ollama: <https://ollama.com/> and <https://docs.ollama.com/>
 - OpenRouter: <https://openrouter.ai/docs>
+
+## Per-module requirements
+
+Module-completion tags: `module-1-complete`, `module-2-complete`, `module-3-complete`, `module-4-complete`, `module-5-complete`, `module-6-complete`, `module-7-complete`. Module 2 also needs `ollama pull llama3.2:1b` (about 1.3 GB) from Lecture 2.4. Practice material per module is linked in the tables above; capstone brief [capstone.md](capstone.md). Module 7 adds GitHub Actions: `quality.yml` runs on pull requests without a model or secret; `live-evaluation.yml` is manual, installs Ollama on the runner and was run once on GitHub on 2026-12-30 (run 52731314134, all steps succeeded). Module 3 needs Python 3 on your path for Lecture 3.3 (`npm run test:python`). Module 4 retrieval lectures (4.1, 4.2, 4.4 retrieval) are deterministic; Lectures 4.3-4.5 live parts need Ollama with `nemotron-3-nano:4b` (from Module 2). Module 5 adds the MCP SDK (locked; `npm ci` installs it); the MCP server and offline agent tests need no model, while the live agent cases in 5.3-5.5 need Ollama with `nemotron-3-nano:4b`. Module 6 is a controlled security exercise on the fictional classroom app only; its deterministic rules and the labelled fixtures run offline, while generation and live retests need Ollama with `nemotron-3-nano:4b`. Red-team output is a set of candidates, never proof.
