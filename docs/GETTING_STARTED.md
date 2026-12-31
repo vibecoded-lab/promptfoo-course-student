@@ -41,8 +41,10 @@ Use `npm ci`, not `npm install`. Models: Module 1 sets up [Ollama](https://ollam
 A lecture's **code checkpoint** (its start/end tag) contains the project as the video shows it. The lecture page, the exercise, the lab and the quiz are teaching material that lives on `main`; they are not inside the earlier code checkpoints. Keep a second folder with `main` checked out so you can read them while you work on a checkpoint:
 
 ```bash
-git worktree add ../promptfoo-course-guide main
+git worktree add --detach ../promptfoo-course-guide main
 ```
+
+`--detach` is needed because `main` is already checked out in your clone. To refresh the guide later: `git fetch origin && git -C ../promptfoo-course-guide checkout --detach origin/main`.
 
 Open `../promptfoo-course-guide/docs/LECTURE_GUIDE.md` (or read the same files on GitHub). Never edit files in the guide folder; it is for reading. Your own work happens in the main clone, on your own branches.
 
